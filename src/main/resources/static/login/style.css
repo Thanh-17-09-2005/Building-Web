@@ -1,0 +1,158 @@
+html,
+body#LoginForm {
+	min-height: 100%;
+}
+
+body#LoginForm {
+	min-height: 100vh;
+	margin: 0;
+	padding: 0;
+	background: linear-gradient(180deg, #28765e 0%, #26745c 82%, #004932 100%);
+}
+
+body#LoginForm > .container {
+	width: 100%;
+	max-width: none;
+	margin: 0;
+	padding: 0;
+}
+
+.login-form {
+	width: 100%;
+	text-align: center;
+}
+
+.main-div {
+	max-width: none;
+	margin: 0;
+	padding: 0;
+	background: transparent;
+}
+
+.main-div > .container-fluid {
+	width: 100%;
+	padding: 0;
+}
+
+.main-div .row {
+	margin: 0;
+}
+
+.main-div .row > .col-12 {
+	flex: 0 0 388px;
+	width: 388px;
+	max-width: 100%;
+	padding: 0;
+}
+
+.main-div .card {
+	width: 100%;
+	min-height: 654px;
+	border: 0;
+	border-radius: 12px !important;
+	background-color: #20bd80 !important;
+	color: #fff;
+}
+
+.main-div .card-body {
+	display: flex;
+	flex-direction: column;
+	padding: 58px 43px 32px !important;
+}
+
+.main-div .card-body > .text-center:first-child {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+.main-div h2 {
+	margin-bottom: 8px !important;
+	font-size: 30px;
+}
+
+.main-div .card-body > .text-center:first-child > p {
+	margin-bottom: 46px !important;
+	color: rgba(255, 255, 255, 0.55) !important;
+	font-size: 14px;
+}
+
+.login-form .form-outline {
+	margin-bottom: 20px !important;
+}
+
+.login-form .form-outline .form-label {
+	display: block;
+	margin-bottom: 8px;
+	color: #fff;
+	font-size: 14px;
+}
+
+.login-form .form-control {
+	height: 35px;
+	border: 1px solid #d4d4d4;
+	border-radius: 4px;
+	background: #f7f7f7;
+	font-size: 14px;
+	line-height: normal;
+}
+
+.login-form .form-check {
+	margin-bottom: 38px !important;
+	color: #fff;
+	font-size: 14px;
+}
+
+.login-form .form-check-input {
+	margin-top: 4px;
+}
+
+.login-form .small {
+	margin-bottom: 14px !important;
+	font-size: 12px;
+}
+
+.login-form .btn.btn-primary {
+	align-self: center;
+	width: auto;
+	height: auto;
+	padding: 7px 12px;
+	border-color: #0d6efd;
+	border-radius: 4px;
+	background: #0d6efd;
+	color: #fff;
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+.login-extension {
+	display: none;
+}
+
+.main-div .card-body > .text-center:last-child {
+	margin-top: auto;
+	color: #fff;
+	font-size: 14px;
+}
+
+.main-div .card-body > .text-center:last-child p {
+	margin-bottom: 12px !important;
+}
+
+.main-div .card-body > .text-center:last-child a {
+	color: rgba(255, 255, 255, 0.55) !important;
+}
+
+@media (max-width: 420px) {
+	.main-div .row > .col-12 {
+		flex-basis: 100%;
+		width: 100%;
+	}
+
+	.main-div .card {
+		min-height: 100vh;
+		border-radius: 0 !important;
+	}
+}
