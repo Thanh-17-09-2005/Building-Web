@@ -13,4 +13,10 @@ public class BuildingController {
         ModelAndView mav = new ModelAndView("admin/building/list");
         return mav;
     }
+
+    @GetMapping (value = "/admin/building-edit")
+    public ModelAndView buildingEdit(HttpServletRequest request) {
+        ModelAndView mav = new ModelAndView("admin/building/edit");
+        return mav;
+    }
 }

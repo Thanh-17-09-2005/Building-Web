@@ -1,71 +1,23 @@
-<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ page contentType="text/html; charset=UTF-8" language="java" %>
 <%@ include file="/common/taglib.jsp" %>
 
 <!DOCTYPE html>
 <html>
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Thêm tòa nhà</title>
+    <link rel="stylesheet" href="<c:url value='/admin/assets/css/bootstrap.min.css'/>">
+    <link rel="stylesheet" href="<c:url value='/admin/font-awesome/4.5.0/css/font-awesome.min.css'/>">
+    <link rel="stylesheet" href="<c:url value='/admin/assets/css/ace.min.css'/>">
+    <script src="<c:url value='/admin/assets/js/jquery.min.js'/>"></script>
+    <script src="<c:url value='/admin/assets/js/ace-extra.min.js'/>"></script>
 </head>
-<body>
+<body class="no-skin">
+    <%@ include file="/common/admin/header.jsp" %>
+
     <div class="main-container" id="main-container">
-        <script type="text/javascript">
-            try{ace.settings.check('main-container' , 'fixed')}catch(e){}
-        </script>
-
-        <div id="sidebar" class="sidebar responsive">
-            <script type="text/javascript">
-                try{ace.settings.check('sidebar' , 'fixed')}catch(e){}
-            </script>
-
-            <div class="sidebar-shortcuts" id="sidebar-shortcuts">
-                <div class="sidebar-shortcuts-large" id="sidebar-shortcuts-large">
-                    <button class="btn btn-success">
-                        <i class="ace-icon fa fa-signal"></i>
-                    </button>
-
-                    <button class="btn btn-info">
-                        <i class="ace-icon fa fa-pencil"></i>
-                    </button>
-
-                    <button class="btn btn-warning">
-                        <i class="ace-icon fa fa-users"></i>
-                    </button>
-
-                    <button class="btn btn-danger">
-                        <i class="ace-icon fa fa-cogs"></i>
-                    </button>
-                </div>
-
-                <div class="sidebar-shortcuts-mini" id="sidebar-shortcuts-mini">
-                    <span class="btn btn-success"></span>
-
-                    <span class="btn btn-info"></span>
-
-                    <span class="btn btn-warning"></span>
-
-                    <span class="btn btn-danger"></span>
-                </div>
-            </div><!-- /.sidebar-shortcuts -->
-
-            <ul class="nav nav-list">
-                <li class="active">
-                    <a href="building-list.html">
-                        <i class="menu-icon fa fa-tachometer"></i>
-                        <span class="menu-text" style="font-family: Arial, Helvetica, sans-serif;">Quản lý Tòa nhà</span>
-                    </a>
-
-                    <b class="arrow"></b>
-                </li>
-            </ul><!-- /.nav-list -->
-
-            <div class="sidebar-toggle sidebar-collapse" id="sidebar-collapse">
-                <i class="ace-icon fa fa-angle-double-left" data-icon1="ace-icon fa fa-angle-double-left" data-icon2="ace-icon fa fa-angle-double-right"></i>
-            </div>
-
-            <script type="text/javascript">
-                try{ace.settings.check('sidebar' , 'collapsed')}catch(e){}
-            </script>
-        </div>
+        <%@ include file="/common/admin/menu.jsp" %>
 
         <div class="main-content">
             <div class="main-content-inner">
@@ -77,9 +29,12 @@
                     <ul class="breadcrumb">
                         <li>
                             <i class="ace-icon fa fa-home home-icon"></i>
-                            <a href="#">Home</a>
+                            <a href="<c:url value="/admin/home"/>">
+                                    <%--<spring:message code="label.home"/>--%>
+                                Trang chủ
+                            </a>
                         </li>
-                        <li class="active">Dashboard</li>
+                        <li class="active">Thêm tòa nhà</li>
                     </ul><!-- /.breadcrumb -->
                 </div>
 
@@ -319,35 +274,14 @@
             </div>
         </div><!-- /.main-content -->
 
-        <div class="footer">
-            <div class="footer-inner">
-                <div class="footer-content">
-                    <span class="bigger-120">
-                        <span class="blue bolder">Ace</span>
-                        Application &copy; 2013-2014
-                    </span>
-
-                    &nbsp; &nbsp;
-                    <span class="action-buttons">
-                        <a href="#">
-                            <i class="ace-icon fa fa-twitter-square light-blue bigger-150"></i>
-                        </a>
-
-                        <a href="#">
-                            <i class="ace-icon fa fa-facebook-square text-primary bigger-150"></i>
-                        </a>
-
-                        <a href="#">
-                            <i class="ace-icon fa fa-rss-square orange bigger-150"></i>
-                        </a>
-                    </span>
-                </div>
-            </div>
-        </div>
-
-        <a href="#" id="btn-scroll-up" class="btn-scroll-up btn btn-sm btn-inverse">
+        <%@ include file="/common/admin/footer.jsp" %>
+        <a href="#" id="btn-scroll-up" class="btn-scroll-up btn btn-sm btn-inverse display">
             <i class="ace-icon fa fa-angle-double-up icon-only bigger-110"></i>
         </a>
     </div><!-- /.main-container -->
+    
+    <script src="<c:url value='/admin/assets/js/bootstrap.min.js'/>"></script>
+    <script src="<c:url value='/admin/assets/js/ace-elements.min.js'/>"></script>
+    <script src="<c:url value='/admin/assets/js/ace.min.js'/>"></script>
 </body>
 </html>

@@ -57,6 +57,13 @@
                                                 Danh sách tài khoản
                                             </a>
                                         </div>
+                                        <div class="widget-main">
+                                            <p>Chọn chức năng quản lý tài khoản ở menu bên trái để xem và cập nhật tòa nhà.</p>
+                                            <a class="btn btn-primary" href="<c:url value='/admin/building-list'/>">
+                                                <i class="ace-icon fa fa-users"></i>
+                                                Danh sách tòa nhà
+                                            </a>
+                                        </div>
                                     </div>
                                 </div>
                             </div>

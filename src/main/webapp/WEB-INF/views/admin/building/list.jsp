@@ -29,9 +29,12 @@
                     <ul class="breadcrumb">
                         <li>
                             <i class="ace-icon fa fa-home home-icon"></i>
-                            <a href="#">Home</a>
+                            <a href="<c:url value="/admin/home"/>">
+                                    <%--<spring:message code="label.home"/>--%>
+                                Trang chủ
+                            </a>
                         </li>
-                        <li class="active">Dashboard</li>
+                        <li class="active">Quản lý tòa nhà</li>
                     </ul><!-- /.breadcrumb -->
                 </div>
     
@@ -60,7 +63,7 @@
                                 </div>
     
                                 <div class="widget-body">
-                                    <div class="widget-main" , id="listForm">
+                                    <div class="widget-main", id="listForm">
                                         <div class="row">
                                             <div class="form-group">
                                                 <div class="col-xs-12">
@@ -73,7 +76,9 @@
                                                         <input type="number" class="form-control">
                                                     </div>
                                                 </div>
-    
+                                            </div>
+
+                                            <div class="form-group">
                                                 <div class="col-xs-12">
                                                     <div class="col-xs-2">
                                                         <label class="name">Quận</label>
@@ -93,7 +98,9 @@
                                                         <input type="number" class="form-control">
                                                     </div>
                                                 </div>
+                                            </div>
     
+                                            <div class="form-group">
                                                 <div class="col-xs-12">
                                                     <div class="col-xs-4">
                                                         <label class="name">Số tầng hầm</label>
@@ -108,7 +115,9 @@
                                                         <input type="number" class="form-control">
                                                     </div>
                                                 </div>
+                                            </div>
     
+                                            <div class="form-group">
                                                 <div class="col-xs-12">
                                                     <div class="col-xs-3">
                                                         <label class="name">Diện tích từ</label>
@@ -127,7 +136,9 @@
                                                         <input type="number" class="form-control">
                                                     </div>
                                                 </div>
+                                            </div>
     
+                                            <div class="form-group">
                                                 <div class="col-xs-12">
                                                     <div class="col-xs-5">
                                                         <label class="name">Tên quản lý</label>
@@ -147,7 +158,9 @@
                                                         </select>
                                                     </div>
                                                 </div>
+                                            </div>
     
+                                            <div class="form-group">
                                                 <div class="col-xs-12">
                                                     <div class="col-xs-6">
                                                         <label class="checkbox-inline">
@@ -161,7 +174,9 @@
                                                         </label>
                                                     </div>
                                                 </div>
+                                            </div>
     
+                                            <div class="form-group">
                                                 <div class="col-xs-12">
                                                     <div class="col-xs-12 text-right">
                                                         <button class="btn btn-info" type="button" id="btn-searchBuilding">
@@ -184,20 +199,23 @@
                             </div>
     
                             <div class="text-right">
-                                <button class="btn btn-success" title="Thêm tòa nhà">
-                                    <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16"
-                                        height="16" fill="currentColor" class="bi bi-building-add" viewBox="0 0 16 16">
-                                        <path
-                                            d="M12.5 16a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7m.5-5v1h1a.5.5 0 0 1 0 1h-1v1a.5.5 0 0 1-1 0v-1h-1a.5.5 0 0 1 0-1h1v-1a.5.5 0 0 1 1 0">
-                                        </path>
-                                        <path
-                                            d="M2 1a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6.5a.5.5 0 0 1-1 0V1H3v14h3v-2.5a.5.5 0 0 1 .5-.5H8v4H3a1 1 0 0 1-1-1z">
-                                        </path>
-                                        <path
-                                            d="M4.5 2a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm3 0a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm3 0a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm-6 3a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm3 0a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm3 0a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm-6 3a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm3 0a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5z">
-                                        </path>
-                                    </svg>
-                                </button>
+                                <a href="<c:url value='/admin/building-edit'/>">
+                                    <button class="btn btn-success" title="Thêm tòa nhà">
+                                        <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16"
+                                            height="16" fill="currentColor" class="bi bi-building-add" viewBox="0 0 16 16">
+                                            <path
+                                                d="M12.5 16a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7m.5-5v1h1a.5.5 0 0 1 0 1h-1v1a.5.5 0 0 1-1 0v-1h-1a.5.5 0 0 1 0-1h1v-1a.5.5 0 0 1 1 0">
+                                            </path>
+                                            <path
+                                                d="M2 1a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6.5a.5.5 0 0 1-1 0V1H3v14h3v-2.5a.5.5 0 0 1 .5-.5H8v4H3a1 1 0 0 1-1-1z">
+                                            </path>
+                                            <path
+                                                d="M4.5 2a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm3 0a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm3 0a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm-6 3a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm3 0a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm3 0a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm-6 3a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm3 0a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5z">
+                                            </path>
+                                        </svg>
+                                    </button>
+                                </a>
+                                
                                 <button class="btn btn-danger" title="Xóa tất cả tòa nhà">
                                     <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16"
                                         height="16" fill="currentColor" class="bi bi-building-dash" viewBox="0 0 16 16">
@@ -272,9 +290,11 @@
                                                     <i class="ace-icon glyphicon glyphicon-list"></i>
                                                 </button>
     
-                                                <button class="btn btn-xs btn-info" title="Sửa tòa nhà">
-                                                    <i class="ace-icon fa fa-pencil bigger-120"></i>
-                                                </button>
+                                                <a href="<c:url value='/admin/building-edit'/>">
+                                                    <button class="btn btn-xs btn-info" title="Sửa tòa nhà">
+                                                        <i class="ace-icon fa fa-pencil bigger-120"></i>
+                                                    </button>
+                                                </a>
     
                                                 <button class="btn btn-xs btn-danger" title="Xóa tòa nhà">
                                                     <i class="ace-icon fa fa-trash-o bigger-120"></i>
@@ -328,33 +348,8 @@
             </div>
         </div><!-- /.main-content -->
     
-        <div class="footer">
-            <div class="footer-inner">
-                <div class="footer-content">
-                    <span class="bigger-120">
-                        <span class="blue bolder">Ace</span>
-                        Application &copy; 2013-2014
-                    </span>
-    
-                    &nbsp; &nbsp;
-                    <span class="action-buttons">
-                        <a href="#">
-                            <i class="ace-icon fa fa-twitter-square light-blue bigger-150"></i>
-                        </a>
-    
-                        <a href="#">
-                            <i class="ace-icon fa fa-facebook-square text-primary bigger-150"></i>
-                        </a>
-    
-                        <a href="#">
-                            <i class="ace-icon fa fa-rss-square orange bigger-150"></i>
-                        </a>
-                    </span>
-                </div>
-            </div>
-        </div>
-    
-        <a href="#" id="btn-scroll-up" class="btn-scroll-up btn btn-sm btn-inverse">
+        <%@ include file="/common/admin/footer.jsp" %>
+        <a href="#" id="btn-scroll-up" class="btn-scroll-up btn btn-sm btn-inverse display">
             <i class="ace-icon fa fa-angle-double-up icon-only bigger-110"></i>
         </a>
     </div><!-- /.main-container -->
@@ -403,6 +398,26 @@
     
         </div>
     </div>
+
+    <script>
+			function assignmentBuilding(buildingId) {
+				$('#assignmentBuildingModal').modal();
+			}
+
+			$('#btn-assignmentBuilding').click(function(e) {
+				e.preventDefault();
+
+				var data = {};
+				data['buildingId'] = $('#buildingId').val();
+
+				var staffs = $('#staffList').find('tbody input[type = checkbox]:checked').map(function() {
+					return $(this).val();
+				}).get();
+
+				data['staffs'] = staffs;
+			});
+		</script>
+
     <script src="<c:url value='/admin/assets/js/bootstrap.min.js'/>"></script>
     <script src="<c:url value='/admin/assets/js/ace-elements.min.js'/>"></script>
     <script src="<c:url value='/admin/assets/js/ace.min.js'/>"></script>
