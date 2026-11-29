@@ -1,6 +1,8 @@
 <%@ page contentType="text/html; charset=UTF-8" language="java" %>
 <%@ include file="/common/taglib.jsp" %>
 
+<c:url var="buildingListURL" value="/admin/building-list"/>
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -29,7 +31,7 @@
                     <ul class="breadcrumb">
                         <li>
                             <i class="ace-icon fa fa-home home-icon"></i>
-                            <a href="<c:url value="/admin/home"/>">
+                            <a href="<c:url value='/admin/home'/>">
                                     <%--<spring:message code="label.home"/>--%>
                                 Trang chủ
                             </a>
@@ -63,137 +65,153 @@
                                 </div>
     
                                 <div class="widget-body">
-                                    <div class="widget-main", id="listForm">
-                                        <div class="row">
-                                            <div class="form-group">
-                                                <div class="col-xs-12">
-                                                    <div class="col-xs-6">
-                                                        <label class="name">Tên tòa nhà</label>
-                                                        <input type="text" class="form-control" id="name" name="name">
-                                                    </div>
-                                                    <div class="col-xs-6">
-                                                        <label class="name">Diện tích sàn</label>
-                                                        <input type="number" class="form-control">
+                                    <div class="widget-main">
+                                        <form:form id="listForm" modelAttribute="modelSearch" action="${buildingListURL}" method="GET">
+                                            <div class="row">
+                                                <div class="form-group">
+                                                    <div class="col-xs-12">
+                                                        <div class="col-xs-6">
+                                                            <label class="name">Tên tòa nhà</label>
+                                                            <!-- <input id="name" type="text" class="form-control" name="name" value="${modelSearch.name}"> -->
+                                                            <form:input class="form-control" path="name"/>
+                                                        </div>
+                                                        <div class="col-xs-6">
+                                                            <label class="name">Diện tích sàn</label>
+                                                            <!-- <input type="number" class="form-control" name="floorArea" value=""> -->
+                                                            <form:input class="form-control" path="floorArea"/>
+                                                        </div>
                                                     </div>
                                                 </div>
-                                            </div>
 
-                                            <div class="form-group">
-                                                <div class="col-xs-12">
-                                                    <div class="col-xs-2">
-                                                        <label class="name">Quận</label>
-                                                        <select class="form-control">
-                                                            <option value="">----Chọn quận----</option>
-                                                            <option value="">Quận Thanh Xuân</option>
-                                                            <option value="">Quận Cầu Giấy</option>
-                                                            <option value="">Quận Hoàn Kiếm</option>
-                                                        </select>
+                                                <div class="form-group">
+                                                    <div class="col-xs-12">
+                                                        <div class="col-xs-2">
+                                                            <label class="name">Quận</label>
+                                                            <form:select class="form-control" path="district">
+                                                                <form:option value="">----Chọn quận----</form:option>
+                                                                <form:option value="QUAN_1">Quận 1</form:option>
+                                                                <form:option value="QUAN_2">Quận 2</form:option>
+                                                                <form:option value="QUAN_3">Quận 3</form:option>
+                                                                <form:option value="QUAN_4">Quận 4</form:option>
+                                                            </form:select>
+                                                        </div>
+                                                        <div class="col-xs-5">
+                                                            <label class="name">Phường</label>
+                                                            <!-- <input type="text" class="form-control" name="ward" value="${modelSearch.ward}"> -->
+                                                            <form:input class="form-control" path="ward"/>
+                                                        </div>
+                                                        <div class="col-xs-5">
+                                                            <label class="name">Đường</label>
+                                                            <!-- <input type="number" class="form-control" name="street" value=""> -->
+                                                            <form:input class="form-control" path="street"/>
+                                                        </div>
                                                     </div>
-                                                    <div class="col-xs-5">
-                                                        <label class="name">Phường</label>
-                                                        <input type="text" class="form-control">
+                                                </div>
+        
+                                                <div class="form-group">
+                                                    <div class="col-xs-12">
+                                                        <div class="col-xs-4">
+                                                            <label class="name">Số tầng hầm</label>
+                                                            <!-- <input type="number" class="form-control" name="numberOfBasement" value="${modelSearch.numberOfBasement}"> -->
+                                                            <form:input class="form-control" path="numberOfBasement"/>
+                                                        </div>
+                                                        <div class="col-xs-4">
+                                                            <label class="name">Hướng</label>
+                                                            <!-- <input type="text" class="form-control" name="direction" value="${modelSearch.direction}"> -->
+                                                            <form:input class="form-control" path="direction"/>
+                                                        </div>
+                                                        <div class="col-xs-4">
+                                                            <label class="name">Hạng</label>
+                                                            <!-- <input type="number" class="form-control" name="level" value="${modelSearch.level}"> -->
+                                                            <form:input class="form-control" path="level"/>
+                                                        </div>
                                                     </div>
-                                                    <div class="col-xs-5">
-                                                        <label class="name">Đường</label>
-                                                        <input type="number" class="form-control">
+                                                </div>
+        
+                                                <div class="form-group">
+                                                    <div class="col-xs-12">
+                                                        <div class="col-xs-3">
+                                                            <label class="name">Diện tích từ</label>
+                                                            <!-- <input type="number" class="form-control" name="areaFrom" value="${modelSearch.areaFrom}"> -->
+                                                            <form:input class="form-control" path="areaFrom"/>
+                                                        </div>
+                                                        <div class="col-xs-3">
+                                                            <label class="name">Diện tích đến</label>
+                                                            <!-- <input type="number" class="form-control" name="areaTo" value="${modelSearch.areaTo}"> -->
+                                                            <form:input class="form-control" path="areaTo"/>
+                                                        </div>
+                                                        <div class="col-xs-3">
+                                                            <label class="name">Giá thuê từ</label>
+                                                            <!-- <input type="number" class="form-control" name="rentPriceFrom" value="${modelSearch.rentPriceFrom}"> -->
+                                                            <form:input class="form-control" path="rentPriceFrom"/>
+                                                        </div>
+                                                        <div class="col-xs-3">
+                                                            <label class="name">Giá thuê đến</label>
+                                                            <!-- <input type="number" class="form-control" name="rentPriceTo" value="${modelSearch.rentPriceTo}"> -->
+                                                            <form:input class="form-control" path="rentPriceTo"/>
+                                                        </div>
+                                                    </div>
+                                                </div>
+        
+                                                <div class="form-group">
+                                                    <div class="col-xs-12">
+                                                        <div class="col-xs-5">
+                                                            <label class="name">Tên quản lý</label>
+                                                            <!-- <input type="text" class="form-control" name="managerName" value="${modelSearch.managerName}"> -->
+                                                            <form:input class="form-control" path="managerName"/>
+                                                        </div>
+                                                        <div class="col-xs-5">
+                                                            <label class="name">Điện thoại quản lý</label>
+                                                            <!-- <input type="text" class="form-control" name="managerPhone" value="${modelSearch.managerPhone}"> -->
+                                                            <form:input class="form-control" path="managerPhone"/>
+                                                        </div>
+                                                        <div class="col-xs-2">
+                                                            <label class="name">Nhân viên</label>
+                                                            <form:select class="form-control" path="staffId">
+                                                                <form:option value="">----Chọn nhân viên----</form:option>
+                                                                <form:option value="1">Mai Đình Thành</form:option>
+                                                                <form:option value="2">Mai Đình Ninh</form:option>
+                                                                <form:option value="3">Hoàng thị Luyên</form:option>
+                                                            </form:select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+        
+                                                <div class="form-group">
+                                                    <div class="col-xs-12">
+                                                        <div class="col-xs-6">
+                                                            <label class="checkbox-inline">
+                                                                <input type="checkbox" name="typeCode" value="noi-that">Nội thất
+                                                            </label>
+                                                            <label class="checkbox-inline">
+                                                                <input type="checkbox" name="typeCode" value="nguyen-can">Nguyên căn
+                                                            </label>
+                                                            <label class="checkbox-inline">
+                                                                <input type="checkbox" name="typeCode" value="tang-tret">Tầng trệt
+                                                            </label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+        
+                                                <div class="form-group">
+                                                    <div class="col-xs-12">
+                                                        <div class="col-xs-12 text-right">
+                                                            <button class="btn btn-xs btn-info" type="button" id="btn-searchBuilding">
+                                                                <svg aria-hidden="true" focusable="false"
+                                                                    xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                                                    fill="currentColor" class="bi bi-search"
+                                                                    viewBox="0 0 16 16">
+                                                                    <path
+                                                                        d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0">
+                                                                    </path>
+                                                                </svg>
+                                                                Tìm kiếm
+                                                            </button>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
-    
-                                            <div class="form-group">
-                                                <div class="col-xs-12">
-                                                    <div class="col-xs-4">
-                                                        <label class="name">Số tầng hầm</label>
-                                                        <input type="text" class="form-control">
-                                                    </div>
-                                                    <div class="col-xs-4">
-                                                        <label class="name">Hướng</label>
-                                                        <input type="text" class="form-control">
-                                                    </div>
-                                                    <div class="col-xs-4">
-                                                        <label class="name">Hạng</label>
-                                                        <input type="number" class="form-control">
-                                                    </div>
-                                                </div>
-                                            </div>
-    
-                                            <div class="form-group">
-                                                <div class="col-xs-12">
-                                                    <div class="col-xs-3">
-                                                        <label class="name">Diện tích từ</label>
-                                                        <input type="number" class="form-control">
-                                                    </div>
-                                                    <div class="col-xs-3">
-                                                        <label class="name">Diện tích đến</label>
-                                                        <input type="number" class="form-control">
-                                                    </div>
-                                                    <div class="col-xs-3">
-                                                        <label class="name">Giá thuê từ</label>
-                                                        <input type="number" class="form-control">
-                                                    </div>
-                                                    <div class="col-xs-3">
-                                                        <label class="name">Giá thuê đến</label>
-                                                        <input type="number" class="form-control">
-                                                    </div>
-                                                </div>
-                                            </div>
-    
-                                            <div class="form-group">
-                                                <div class="col-xs-12">
-                                                    <div class="col-xs-5">
-                                                        <label class="name">Tên quản lý</label>
-                                                        <input type="text" class="form-control">
-                                                    </div>
-                                                    <div class="col-xs-5">
-                                                        <label class="name">Điện thoại quản lý</label>
-                                                        <input type="number" class="form-control">
-                                                    </div>
-                                                    <div class="col-xs-2">
-                                                        <label class="name">Nhân viên</label>
-                                                        <select class="form-control">
-                                                            <option value="">----Chọn nhân viên----</option>
-                                                            <option value="">Mai Đình Thành</option>
-                                                            <option value="">Mai Đình Ninh</option>
-                                                            <option value="">Hoàng thị Luyên</option>
-                                                        </select>
-                                                    </div>
-                                                </div>
-                                            </div>
-    
-                                            <div class="form-group">
-                                                <div class="col-xs-12">
-                                                    <div class="col-xs-6">
-                                                        <label class="checkbox-inline">
-                                                            <input type="checkbox">Nội thất
-                                                        </label>
-                                                        <label class="checkbox-inline">
-                                                            <input type="checkbox">Nguyên căn
-                                                        </label>
-                                                        <label class="checkbox-inline">
-                                                            <input type="checkbox">Tầng trệt
-                                                        </label>
-                                                    </div>
-                                                </div>
-                                            </div>
-    
-                                            <div class="form-group">
-                                                <div class="col-xs-12">
-                                                    <div class="col-xs-12 text-right">
-                                                        <button class="btn btn-info" type="button" id="btn-searchBuilding">
-                                                            <svg aria-hidden="true" focusable="false"
-                                                                xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                                                fill="currentColor" class="bi bi-search"
-                                                                viewBox="0 0 16 16">
-                                                                <path
-                                                                    d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0">
-                                                                </path>
-                                                            </svg>
-                                                            Tìm kiếm
-                                                        </button>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
+                                        </form:form>
                                     </div>
                                 </div>
                             </div>
@@ -278,8 +296,8 @@
                                         <td class="text-center">0565701208</td>
                                         <td class="text-center">null</td>
                                         <td class="text-center">null</td>
-                                        <td class="text-center">15m^2</td>
                                         <td class="text-center">100, 200, 500</td>
+                                        <td class="text-center">15m^2</td>
                                         <td class="text-center">null</td>
                                         <td class="text-center">null</td>
     
@@ -318,8 +336,8 @@
                                         <td class="text-center">0353063228</td>
                                         <td class="text-center">null</td>
                                         <td class="text-center">null</td>
-                                        <td class="text-center">20m^2</td>
                                         <td class="text-center">300, 400, 250</td>
+                                        <td class="text-center">20m^2</td>
                                         <td class="text-center">null</td>
                                         <td class="text-center">null</td>
     
@@ -416,6 +434,12 @@
 
 				data['staffs'] = staffs;
 			});
+
+            $('#btn-searchBuilding').click(function (e) {
+                e.preventDefault;
+
+                $('#listForm').submit()
+            });
 		</script>
 
     <script src="<c:url value='/admin/assets/js/bootstrap.min.js'/>"></script>
