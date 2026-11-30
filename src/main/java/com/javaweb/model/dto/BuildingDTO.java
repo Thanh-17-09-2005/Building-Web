@@ -6,7 +6,7 @@ import java.util.Map;
 
 public class BuildingDTO extends AbstractDTO<BuildingDTO> {
     private Long id;
-    private String name;
+    private String name; 
     private String street;
     private String ward;
     private String district;
@@ -15,6 +15,7 @@ public class BuildingDTO extends AbstractDTO<BuildingDTO> {
     private String level;
     private List<String> typeCode;
     private String overtimeFee;
+    private String waterFee;
     private String electricityFee;
     private String deposit;
     private String payment;
@@ -248,6 +249,14 @@ public class BuildingDTO extends AbstractDTO<BuildingDTO> {
 
     public void setElectricityFee(String electricityFee) {
         this.electricityFee = electricityFee;
+    }
+
+    public String getWaterFee() {
+        return waterFee;
+    }
+
+    public void setWaterFee(String waterFee) {
+        this.waterFee = waterFee;
     }
 
     public String getDeposit() {

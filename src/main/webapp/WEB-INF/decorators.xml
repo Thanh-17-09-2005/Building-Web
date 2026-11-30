@@ -14,7 +14,7 @@
         <pattern>/lien-he</pattern>
         <pattern>/admin/home</pattern>
         <pattern>/admin/building-list</pattern>
-        <pattern>/admin/building-edit</pattern>
+        <pattern>/admin/building-edit*</pattern>
         <pattern>/admin/user-list</pattern>
         <pattern>/admin/user-edit*</pattern>
         <pattern>/admin/profile-*</pattern>

@@ -171,7 +171,7 @@
                                                                 <form:option value="">----Chọn nhân viên----</form:option>
                                                                 <form:option value="1">Mai Đình Thành</form:option>
                                                                 <form:option value="2">Mai Đình Ninh</form:option>
-                                                                <form:option value="3">Hoàng thị Luyên</form:option>
+                                                                <form:option value="3">Hoàng Thị Luyên</form:option>
                                                             </form:select>
                                                         </div>
                                                     </div>
@@ -261,7 +261,7 @@
                                     <tr>
                                         <th class="center">
                                             <label class="pos-rel">
-                                                <input type="checkbox" class="ace">
+                                                <input type="checkbox" class="ace" name="checkList" value="">
                                                 <span class="lbl"></span>
                                             </label>
                                         </th>
@@ -281,83 +281,51 @@
                                 </thead>
     
                                 <tbody>
-                                    <tr>
-                                        <td class="center">
-                                            <label class="pos-rel">
-                                                <input type="checkbox" class="ace">
-                                                <span class="lbl"></span>
-                                            </label>
-                                        </td>
-    
-                                        <td>Royal City Tower</td>
-                                        <td>Đường Nguyễn Trãi, Phường Nhân Chính, Quận Thanh Xuân</td>
-                                        <td class="text-center">4</td>
-                                        <td class="text-center">Mai Đình Thành</td>
-                                        <td class="text-center">0565701208</td>
-                                        <td class="text-center">null</td>
-                                        <td class="text-center">null</td>
-                                        <td class="text-center">100, 200, 500</td>
-                                        <td class="text-center">15m^2</td>
-                                        <td class="text-center">null</td>
-                                        <td class="text-center">null</td>
-    
-                                        <td class="text-center">
-                                            <div class="hidden-sm hidden-xs btn-group">
-                                                <button class="btn btn-xs btn-success" title="Giao tòa nhà"
-                                                    onclick="assignmentBuilding(1)">
-                                                    <i class="ace-icon glyphicon glyphicon-list"></i>
-                                                </button>
-    
-                                                <a href="<c:url value='/admin/building-edit'/>">
-                                                    <button class="btn btn-xs btn-info" title="Sửa tòa nhà">
-                                                        <i class="ace-icon fa fa-pencil bigger-120"></i>
+                                    <c:forEach var="item" items="${buildingList}">
+                                        <tr>
+                                            <td class="center">
+                                                <label class="pos-rel">
+                                                    <input type="checkbox" class="ace" name="check-list" value="${item.id}">
+                                                    <span class="lbl"></span>
+                                                </label>
+                                            </td>
+        
+                                            <td>${item.name}</td>
+                                            <td>${item.address}</td>
+                                            <td class="text-center">${item.numberOfBasement}</td>
+                                            <td class="text-center">${item.managerName}</td>
+                                            <td class="text-center">${item.managerPhone}</td>
+                                            <td class="text-center">${item.floorArea}</td>
+                                            <td class="text-center">${item.emptyArea}</td>
+                                            <td class="text-center">${item.rentArea}</td>
+                                            <td class="text-center">${item.rentPrice}</td>
+                                            <td class="text-center">${item.serviceFee}</td>
+                                            <td class="text-center">${item.brokerageFee}</td>
+        
+                                            <td class="text-center">
+                                                <div class="hidden-sm hidden-xs btn-group">
+                                                    <button 
+                                                        class="btn btn-xs btn-success" 
+                                                        title="Giao tòa nhà" 
+                                                        data-building-id="${item.id}"
+                                                        onclick="assignmentBuilding(this.getAttribute('data-building-id'))"
+                                                    >
+                                                        <i class="ace-icon glyphicon glyphicon-list"></i>
                                                     </button>
-                                                </a>
-    
-                                                <button class="btn btn-xs btn-danger" title="Xóa tòa nhà">
-                                                    <i class="ace-icon fa fa-trash-o bigger-120"></i>
-                                                </button>
-                                            </div>
-                                        </td>
-                                    </tr>
-    
-                                    <tr>
-                                        <td class="center">
-                                            <label class="pos-rel">
-                                                <input type="checkbox" class="ace">
-                                                <span class="lbl"></span>
-                                            </label>
-                                        </td>
-    
-                                        <td>Hồ Gươm Plaza</td>
-                                        <td>Đường Trần Phú, Phường Mộ Lao, Quận Hà Đông</td>
-                                        <td class="text-center">2</td>
-                                        <td class="text-center">Mai Đình Công</td>
-                                        <td class="text-center">0353063228</td>
-                                        <td class="text-center">null</td>
-                                        <td class="text-center">null</td>
-                                        <td class="text-center">300, 400, 250</td>
-                                        <td class="text-center">20m^2</td>
-                                        <td class="text-center">null</td>
-                                        <td class="text-center">null</td>
-    
-                                        <td class="text-center">
-                                            <div class="hidden-sm hidden-xs btn-group">
-                                                <button class="btn btn-xs btn-success" title="Giao tòa nhà"
-                                                    onclick="assignmentBuilding(2)">
-                                                    <i class="ace-icon glyphicon glyphicon-list"></i>
-                                                </button>
-    
-                                                <button class="btn btn-xs btn-info" title="Sửa tòa nhà">
-                                                    <i class="ace-icon fa fa-pencil bigger-120"></i>
-                                                </button>
-    
-                                                <button class="btn btn-xs btn-danger" title="Xóa tòa nhà">
-                                                    <i class="ace-icon fa fa-trash-o bigger-120"></i>
-                                                </button>
-                                            </div>
-                                        </td>
-                                    </tr>
+        
+                                                    <a href="<c:url value='/admin/building-edit-${item.id}'/>">
+                                                        <button class="btn btn-xs btn-info" title="Sửa tòa nhà">
+                                                            <i class="ace-icon fa fa-pencil bigger-120"></i>
+                                                        </button>
+                                                    </a>
+        
+                                                    <button class="btn btn-xs btn-danger" title="Xóa tòa nhà">
+                                                        <i class="ace-icon fa fa-trash-o bigger-120"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </c:forEach>
                                 </tbody>
                             </table>
                         </div><!-- /.span -->
@@ -407,10 +375,11 @@
                         </tbody>
                     </table>
 
-                    <input type="hidden" id="buildingId" name="buildingId" value="1">
+                    <input type="hidden" id="buildingId" name="buildingId" value="">
+                </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" id="btn-assignmentBuilding">Giao tòa nhà</button>
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Hủy</button>
+                    <button type="button" class="btn btn-info" id="btn-assignmentBuilding">Giao tòa nhà</button>
+                    <button type="button" class="btn btn-danger" data-dismiss="modal">Hủy</button>
                 </div>
             </div>
     
@@ -418,29 +387,30 @@
     </div>
 
     <script>
-			function assignmentBuilding(buildingId) {
-				$('#assignmentBuildingModal').modal();
-			}
+        function assignmentBuilding(buildingId) {
+            $('#buildingId').val(buildingId);
+            $('#assignmentBuildingModal').modal();
+        }
 
-			$('#btn-assignmentBuilding').click(function(e) {
-				e.preventDefault();
+        $('#btn-assignmentBuilding').click(function(e) {
+            e.preventDefault();
 
-				var data = {};
-				data['buildingId'] = $('#buildingId').val();
+            var data = {};
+            data['buildingId'] = $('#buildingId').val();
 
-				var staffs = $('#staffList').find('tbody input[type = checkbox]:checked').map(function() {
-					return $(this).val();
-				}).get();
+            var staffs = $('#staffList').find('tbody input[type = checkbox]:checked').map(function() {
+                return $(this).val();
+            }).get();
 
-				data['staffs'] = staffs;
-			});
+            data['staffs'] = staffs;
+        });
 
-            $('#btn-searchBuilding').click(function (e) {
-                e.preventDefault;
+        $('#btn-searchBuilding').click(function (e) {
+            e.preventDefault();
 
-                $('#listForm').submit()
-            });
-		</script>
+            $('#listForm').submit()
+        });
+    </script>
 
     <script src="<c:url value='/admin/assets/js/bootstrap.min.js'/>"></script>
     <script src="<c:url value='/admin/assets/js/ace-elements.min.js'/>"></script>
