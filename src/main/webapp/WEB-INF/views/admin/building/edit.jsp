@@ -27,28 +27,54 @@
                     <script type="text/javascript">
                         try{ace.settings.check('breadcrumbs' , 'fixed')}catch(e){}
                     </script>
-
-                    <ul class="breadcrumb">
-                        <li>
-                            <i class="ace-icon fa fa-home home-icon"></i>
-                            <a href="<c:url value='/admin/home'/>">
-                                    <%--<spring:message code="label.home"/>--%>
-                                Trang chủ
-                            </a>
-                        </li>
-                        <li class="active">Thêm tòa nhà</li>
-                    </ul><!-- /.breadcrumb -->
+                    <div modelAttribute="buildingEdit" method="GET"> <!-- + -->
+                        <c:if test="${not empty buildingEdit.id}"> <!-- + -->
+                            <ul class="breadcrumb">
+                                <li>
+                                    <i class="ace-icon fa fa-home home-icon"></i>
+                                    <a href="<c:url value='/admin/home'/>">
+                                            <%--<spring:message code="label.home"/>--%>
+                                        Trang chủ
+                                    </a>
+                                </li>
+                                <li class="active">Cập nhật tòa nhà</li>
+                            </ul><!-- /.breadcrumb -->
+                        </c:if> <!-- + -->
+                        <c:if test="${empty buildingEdit.id}"> <!-- + -->
+                            <ul class="breadcrumb">
+                                <li>
+                                    <i class="ace-icon fa fa-home home-icon"></i>
+                                    <a href="<c:url value='/admin/home'/>">
+                                            <%--<spring:message code="label.home"/>--%>
+                                        Trang chủ
+                                    </a>
+                                </li>
+                                <li class="active">Thêm tòa nhà</li>
+                            </ul><!-- /.breadcrumb -->
+                        </c:if> <!-- + -->
+                    </div> <!-- + -->
                 </div>
 
                 <div class="page-content">
-                    <div class="page-header">
-                        <h1 style="font-family: Arial, Helvetica, sans-serif;">
-                            Thêm tòa nhà
-                            <small>
-                                <i class="ace-icon fa fa-angle-double-right"></i>
-                                overview &amp; stats
-                            </small>
-                        </h1>
+                    <div class="page-header" modelAttribute="buildingEdit" method="GET"> <!-- + -->
+                        <c:if test="${not empty buildingEdit.id}"> <!-- + -->
+                            <h1 style="font-family: Arial, Helvetica, sans-serif;">
+                                Cập nhật tòa nhà
+                                <small>
+                                    <i class="ace-icon fa fa-angle-double-right"></i>
+                                    overview &amp; stats
+                                </small>
+                            </h1>
+                        </c:if> <!-- + -->
+                        <c:if test="${empty buildingEdit.id}"> <!-- + -->
+                            <h1 style="font-family: Arial, Helvetica, sans-serif;">
+                                Thêm tòa nhà
+                                <small>
+                                    <i class="ace-icon fa fa-angle-double-right"></i>
+                                    overview &amp; stats
+                                </small>
+                            </h1>
+                        </c:if><!-- + -->
                     </div><!-- /.page-header -->
 
                     <!-- Thêm tòa nhà -->
