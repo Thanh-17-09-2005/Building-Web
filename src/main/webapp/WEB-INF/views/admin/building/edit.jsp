@@ -27,7 +27,7 @@
                     <script type="text/javascript">
                         try{ace.settings.check('breadcrumbs' , 'fixed')}catch(e){}
                     </script>
-                    <div modelAttribute="buildingEdit" method="GET"> <!-- + -->
+                    <form:form modelAttribute="buildingEdit" method="GET"> <!-- + -->
                         <c:if test="${not empty buildingEdit.id}"> <!-- + -->
                             <ul class="breadcrumb">
                                 <li>
@@ -52,11 +52,11 @@
                                 <li class="active">Thêm tòa nhà</li>
                             </ul><!-- /.breadcrumb -->
                         </c:if> <!-- + -->
-                    </div> <!-- + -->
+                    </form:form> <!-- + -->
                 </div>
 
                 <div class="page-content">
-                    <div class="page-header" modelAttribute="buildingEdit" method="GET"> <!-- + -->
+                    <form:form class="page-header" modelAttribute="buildingEdit" method="GET"> <!-- + -->
                         <c:if test="${not empty buildingEdit.id}"> <!-- + -->
                             <h1 style="font-family: Arial, Helvetica, sans-serif;">
                                 Cập nhật tòa nhà
@@ -75,7 +75,7 @@
                                 </small>
                             </h1>
                         </c:if><!-- + -->
-                    </div><!-- /.page-header -->
+                    </form:form><!-- /.page-header -->
 
                     <!-- Thêm tòa nhà -->
                     <div class="row" style="font-family: Arial, Helvetica, sans-serif;">
