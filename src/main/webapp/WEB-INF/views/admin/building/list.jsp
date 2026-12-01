@@ -77,7 +77,7 @@
                                                         </div>
                                                         <div class="col-xs-6">
                                                             <label class="name">Diện tích sàn</label>
-                                                            <!-- <input type="number" class="form-control" name="floorArea" value=""> -->
+                                                            <!-- <input type="number" class="form-control" name="floorArea" value="${modelSearch.floorArea}"> -->
                                                             <form:input class="form-control" path="floorArea"/>
                                                         </div>
                                                     </div>
@@ -169,9 +169,7 @@
                                                             <label class="name">Nhân viên</label>
                                                             <form:select class="form-control" path="staffId">
                                                                 <form:option value="">----Chọn nhân viên----</form:option>
-                                                                <form:option value="1">Mai Đình Thành</form:option>
-                                                                <form:option value="2">Mai Đình Ninh</form:option>
-                                                                <form:option value="3">Hoàng Thị Luyên</form:option>
+                                                                <form:options items="${listStaff}"/>
                                                             </form:select>
                                                         </div>
                                                     </div>
