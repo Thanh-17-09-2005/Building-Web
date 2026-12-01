@@ -62,6 +62,7 @@ public class WebSecurityConfig {
                     .hasAnyRole("MANAGER", "STAFF", "ADMIN")
 
                 .requestMatchers(
+                    "/", // root path
                     "/login",
                     "/login/**",
                     "/web/**",

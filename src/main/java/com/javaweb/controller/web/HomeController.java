@@ -18,6 +18,12 @@ import jakarta.servlet.http.HttpSession;
 @Controller(value = "homeControllerOfWeb")
 public class HomeController {
 
+	// Tự động chuyển hướng đến trang chủ khi truy cập vào root
+	@GetMapping("/")
+	public ModelAndView root() {
+		return new ModelAndView("redirect:/trang-chu");
+	}
+
 	@RequestMapping(value = "/trang-chu", method = RequestMethod.GET)
 	public ModelAndView homePage(BuildingSearchRequest buildingSearchRequest, HttpServletRequest request) {
 		ModelAndView mav = new ModelAndView("web/home");
