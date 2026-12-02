@@ -1,7 +1,6 @@
 <%@ page contentType="text/html; charset=UTF-8" language="java" %>
 <%@ include file="/common/taglib.jsp" %>
 
-<c:url var="buildingEditURL" value="/admin/building-edit"/>
 <c:url var="buildingAPI" value="/api/building"/>
 
 <!DOCTYPE html>
@@ -80,7 +79,7 @@
 
                     <!-- Thêm hoặc cập nhật tòa nhà -->
                     <div class="row" style="font-family: Arial, Helvetica, sans-serif;">
-                        <form:form id="form-edit" modelAttribute="buildingEdit" action="${buildingEditURL}" method="GET">
+                        <form:form id="form-edit" modelAttribute="buildingEdit" method="GET">
                             <div class="col-xs-12">
                                 <div class="form-horizontal">
                                     <div class="form-group">
@@ -335,6 +334,15 @@
 
             data['typeCode'] = typeCode;
 
+            if (typeCode != '') {
+                addOrUpdateBuilding(data);
+            } else {
+                alert("Vui lòng không để trống loại tòa nhà!");
+                window.location.href = "<c:url value='/admin/building-edit?typeCode=require'/>";
+            }
+        });
+
+        function addOrUpdateBuilding(data) {
             // Call API
             $.ajax({
                 type: "POST",
@@ -355,7 +363,7 @@
                     console.log(error);
                 }
             });
-        });
+        }
 
         $('#btn-CancelBuilding').click(function() {
             window.location.href = "<c:url value='/admin/building-list'/>";

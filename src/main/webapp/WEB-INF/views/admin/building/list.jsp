@@ -2,6 +2,7 @@
 <%@ include file="/common/taglib.jsp" %>
 
 <c:url var="buildingListURL" value="/admin/building-list"/>
+<c:url var="buildingAPI" value="/api/building"/>
 
 <!DOCTYPE html>
 <html>
@@ -221,7 +222,7 @@
                                     </button>
                                 </a>
                                 
-                                <button class="btn btn-danger" title="Xóa tất cả tòa nhà">
+                                <button class="btn btn-danger" title="Xóa tất cả tòa nhà" id="btn-deleteAllBuilding">
                                     <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16"
                                         height="16" fill="currentColor" class="bi bi-building-dash" viewBox="0 0 16 16">
                                         <path
@@ -242,7 +243,7 @@
                     <!-- Bảng danh sách tòa nhà -->
                     <div class="row">
                         <div class="col-xs-12">
-                            <table id="simple-table" style="margin: 3em 0;"
+                            <table id="table-list" style="margin: 3em 0;"
                                 class="table table-striped table-bordered table-hover">
                                 <thead>
                                     <tr>
@@ -291,12 +292,7 @@
         
                                             <td class="text-center">
                                                 <div class="hidden-sm hidden-xs btn-group">
-                                                    <button 
-                                                        class="btn btn-xs btn-success" 
-                                                        title="Giao tòa nhà" 
-                                                        data-building-id="${item.id}"
-                                                        onclick="assignmentBuilding(this.getAttribute('data-building-id'))"
-                                                    >
+                                                    <button class="btn btn-xs btn-success" title="Giao tòa nhà" onclick="assignmentBuilding(${item.id})">
                                                         <i class="ace-icon glyphicon glyphicon-list"></i>
                                                     </button>
         
@@ -306,7 +302,7 @@
                                                         </button>
                                                     </a>
         
-                                                    <button class="btn btn-xs btn-danger" title="Xóa tòa nhà">
+                                                    <button class="btn btn-xs btn-danger" title="Xóa tòa nhà" onclick="deleteBuilding(${item.id})">
                                                         <i class="ace-icon fa fa-trash-o bigger-120"></i>
                                                     </button>
                                                 </div>
@@ -373,7 +369,14 @@
         </div>
     </div>
 
+    <%-- Script --%>
     <script>
+        $('#btn-searchBuilding').click(function (e) {
+            e.preventDefault();
+
+            $('#listForm').submit()
+        });
+
         function assignmentBuilding(buildingId) {
             $('#buildingId').val(buildingId);
             $('#assignmentBuildingModal').modal();
@@ -392,11 +395,52 @@
             data['staffs'] = staffs;
         });
 
-        $('#btn-searchBuilding').click(function (e) {
+        // Delete one building
+        function deleteOneBuilding(id) {
+            var buildingId = [id];
+            deleteBuilding(buildingId);
+        }
+
+        // Delete all selected buildings
+        $('#btn-deleteAllBuilding').click(function(e) {
             e.preventDefault();
 
-            $('#listForm').submit()
+            var buildingList = $('#table-list').find('tbody input[type = checkbox]:checked').map(function() {
+                return $(this).val();
+            }).get();
+
+            if (buildingList.length === 0) {
+                alert('Vui lòng chọn ít nhất một tòa nhà để xóa.');
+                return;
+            }
+
+            deleteBuilding(buildingList);
         });
+
+        // Delete building
+        function deleteBuilding(buildingList) {
+            if (confirm('Bạn có chắc chắn muốn xóa các tòa nhà đã chọn?')) {
+                $.ajax({
+                    type: "DELETE",
+                    url: "${buildingAPI}/" + buildingList,
+                    data: JSON.stringify(buildingList),
+                    contentType: "application/json",
+                    dataType: "JSON",
+
+                    success: function (response) {
+                        console.log("Delete building success!");
+                        console.log(response);
+                    },
+
+                    error: function (xhr, status, error) {
+                        console.log("Error!");
+                        console.log(xhr.responseText);
+                        console.log(status);
+                        console.log(error);
+                    }
+                });
+            }
+        }
     </script>
 
     <script src="<c:url value='/admin/assets/js/bootstrap.min.js'/>"></script>
