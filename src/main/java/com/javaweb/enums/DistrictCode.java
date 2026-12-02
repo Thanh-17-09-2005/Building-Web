@@ -1,9 +1,9 @@
 package com.javaweb.enums;
 
-import java.util.HashMap;
 import java.util.Map;
+import java.util.TreeMap;
 
-public enum  districtCode {
+public enum DistrictCode {
     QUAN_1 ("Quận 1"),
     QUAN_2 ("Quận 2"),
     QUAN_3 ("Quận 3"),
@@ -11,18 +11,20 @@ public enum  districtCode {
     QUAN_5 ("Quận 5"),
     QUAN_6 ("Quận 6"),
     QUAN_7 ("Quận 7"),
-    QUAN_8 ("Quận 8"),
-    // thêm
-    QUAN_HOAN_KIEM ("Hoàn Kiếm"),
-    QUAN_DONG_DA ("Đống Đa"),
-    QUAN_HAI_BA_TRUNG ("Hai Bà Trưng"),
-    QUAN_CAU_GIAY ("Cầu Giấy"),
-    QUAN_THANH_XUAN ("Thanh Xuân"),
-    QUAN_HA_DONG ("Hà Đông"),
-    ;
+    QUAN_8 ("Quận 8");
+
+    /*
+    QUAN_HOAN_KIEM ("Quận Hoàn Kiếm"),
+    QUAN_DONG_DA ("Quận Đống Đa"),
+    QUAN_HAI_BA_TRUNG ("Quận Hai Bà Trưng"),
+    QUAN_CAU_GIAY ("Quận Cầu Giấy"),
+    QUAN_THANH_XUAN ("Quận Thanh Xuân"),
+    QUAN_HA_DONG ("Quận Hà Đông");
+     */
 
     private final String districtName;
-    districtCode(String districtName) {
+
+    DistrictCode(String districtName) {
         this.districtName = districtName;
     }
 
@@ -30,11 +32,13 @@ public enum  districtCode {
         return districtName;
     }
 
-    public static Map<String,String> type(){
-        Map<String,String> listType = new HashMap<>();
-        for(districtCode item : districtCode.values()){
-            listType.put(item.toString() , item.districtName);
+    public static Map<String, String> district(){
+        Map<String, String> districts = new TreeMap<>();
+
+        for(DistrictCode district : DistrictCode.values()) {
+            districts.put(district.toString(), district.districtName);
         }
-        return listType;
+
+        return districts;
     }
 }

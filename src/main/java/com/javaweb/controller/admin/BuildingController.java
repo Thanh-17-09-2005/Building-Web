@@ -3,6 +3,8 @@ package com.javaweb.controller.admin;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.javaweb.enums.DistrictCode;
+import com.javaweb.enums.TypeCode;
 import com.javaweb.service.IUserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -62,6 +64,9 @@ public class BuildingController {
 
         mav.addObject("listStaff", userService.getStaffs());
 
+        mav.addObject("districts", DistrictCode.district());
+        mav.addObject("types", TypeCode.type());
+
         return mav;
     }
 
@@ -80,7 +85,7 @@ public class BuildingController {
 
         // Xuống DB tìm building theo id
         BuildingDTO buildingDTO = new BuildingDTO();
-        buildingDTO.setId(3L);
+        buildingDTO.setId(id);
         buildingDTO.setName("Mai Đình Thành");
 
         mav.addObject("buildingEdit", buildingDTO);

@@ -89,10 +89,7 @@
                                                             <label class="name">Quận</label>
                                                             <form:select class="form-control" path="district">
                                                                 <form:option value="">----Chọn quận----</form:option>
-                                                                <form:option value="QUAN_1">Quận 1</form:option>
-                                                                <form:option value="QUAN_2">Quận 2</form:option>
-                                                                <form:option value="QUAN_3">Quận 3</form:option>
-                                                                <form:option value="QUAN_4">Quận 4</form:option>
+                                                                <form:options items="${districts}"/>
                                                             </form:select>
                                                         </div>
                                                         <div class="col-xs-5">
@@ -177,16 +174,8 @@
         
                                                 <div class="form-group">
                                                     <div class="col-xs-12">
-                                                        <div class="col-xs-6">
-                                                            <label class="checkbox-inline">
-                                                                <input type="checkbox" name="typeCode" value="noi-that">Nội thất
-                                                            </label>
-                                                            <label class="checkbox-inline">
-                                                                <input type="checkbox" name="typeCode" value="nguyen-can">Nguyên căn
-                                                            </label>
-                                                            <label class="checkbox-inline">
-                                                                <input type="checkbox" name="typeCode" value="tang-tret">Tầng trệt
-                                                            </label>
+                                                        <div class="col-xs-6 checkbox-group">
+                                                            <form:checkboxes items="${types}" path="typeCode"/>
                                                         </div>
                                                     </div>
                                                 </div>

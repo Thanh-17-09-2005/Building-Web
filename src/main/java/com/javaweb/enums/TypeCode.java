@@ -3,14 +3,14 @@ package com.javaweb.enums;
 import java.util.Map;
 import java.util.HashMap;
 
-public enum BuildingType {
-    TANG_TRET ("Tầng Trệt "),
-    NGUYEN_CAN ("Nguyên Căn "),
-    NOI_THAT ("Nội Thất ");
+public enum TypeCode {
+    TANG_TRET ("Tầng Trệt"),
+    NGUYEN_CAN ("Nguyên Căn"),
+    NOI_THAT ("Nội Thất");
 
     private final String name;
 
-    BuildingType(String name) {
+    TypeCode(String name) {
         this.name = name;
     }
 
@@ -19,12 +19,12 @@ public enum BuildingType {
     }
 
     public static Map<String,String> type(){
-        Map<String,String> listType = new HashMap<>();
+        Map<String,String> types = new HashMap<>();
 
-        for(BuildingType item : BuildingType.values()) {
-            listType.put(item.toString(), item.name);
+        for(TypeCode type : TypeCode.values()) {
+            types.put(type.toString(), type.name);
         }
 
-        return listType;
+        return types;
     }
 }
