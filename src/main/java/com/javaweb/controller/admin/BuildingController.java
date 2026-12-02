@@ -71,10 +71,12 @@ public class BuildingController {
     }
 
     @GetMapping (value = "/admin/building-edit")
-    public ModelAndView buildingEdit(@ModelAttribute("buildingEdit") BuildingDTO buildingDTO, HttpServletRequest request) {
+    public ModelAndView buildingEdit(@ModelAttribute BuildingDTO buildingDTO, HttpServletRequest request) {
         ModelAndView mav = new ModelAndView("admin/building/edit");
 
-        mav.addObject(buildingDTO);
+        mav.addObject("buildingEdit", buildingDTO);
+        mav.addObject("districts", DistrictCode.district());
+        mav.addObject("types", TypeCode.type());
 
         return mav;
     }
@@ -89,6 +91,8 @@ public class BuildingController {
         buildingDTO.setName("Mai Đình Thành");
 
         mav.addObject("buildingEdit", buildingDTO);
+        mav.addObject("districts", DistrictCode.district());
+        mav.addObject("types", TypeCode.type());
 
         return mav;
     }

@@ -2,6 +2,7 @@
 <%@ include file="/common/taglib.jsp" %>
 
 <c:url var="buildingEditURL" value="/admin/building-edit"/>
+<c:url var="buildingAPI" value="/api/building"/>
 
 <!DOCTYPE html>
 <html>
@@ -77,11 +78,11 @@
                         </c:if><!-- + -->
                     </form:form><!-- /.page-header -->
 
-                    <!-- Thêm tòa nhà -->
+                    <!-- Thêm hoặc cập nhật tòa nhà -->
                     <div class="row" style="font-family: Arial, Helvetica, sans-serif;">
-                        <form:form id="listForm" modelAttribute="buildingEdit" action="${buildingEditURL}" method="GET">
+                        <form:form id="form-edit" modelAttribute="buildingEdit" action="${buildingEditURL}" method="GET">
                             <div class="col-xs-12">
-                                <div class="form-horizontal" id="form-edit">
+                                <div class="form-horizontal">
                                     <div class="form-group">
                                         <label class="col-xs-3">Tên tòa nhà</label>
                                         <div class="col-xs-9">
@@ -94,9 +95,7 @@
                                         <div class="col-xs-2">
                                             <form:select class="form-control" path="district">
                                                 <form:option value="">----Chọn quận----</form:option>
-                                                <form:option value="QUAN_1">Quận 1</form:option>
-                                                <form:option value="QUAN_2">Quận 2</form:option>
-                                                <form:option value="QUAN_3">Quận 3</form:option>
+                                                <form:options items="${districts}"/>
                                             </form:select>
                                         </div>
                                     </div>
@@ -272,15 +271,12 @@
                                     <div class="form-group">
                                         <label class="col-xs-3">Loại tòa nhà</label>
                                         <div class="col-xs-9">
-                                            <label class="checkbox-inline">
-                                                <input type="checkbox" id="typeCode" name="typeCode" value="noi-that">Nội thất
-                                            </label>
-                                            <label class="checkbox-inline">
-                                                <input type="checkbox" id="typeCode" name="typeCode" value="nguyen-can">Nguyên căn
-                                            </label>
-                                            <label class="checkbox-inline">
-                                                <input type="checkbox" id="typeCode" name="typeCode" value="tang-tret">Tầng trệt
-                                            </label>
+                                            <c:forEach var="item" items="${types}">
+                                                <label style="margin-right: 20px; font-weight: normal;">
+                                                    <form:checkbox path="typeCode" value="${item.key}"/>
+                                                    ${item.value}
+                                                </label>
+                                            </c:forEach>
                                         </div>
                                     </div>
 
@@ -288,24 +284,26 @@
                                         <div class="col-xs-3"></div>
                                         <div class="col-xs-9">
                                             <c:if test="${not empty buildingEdit.id}">
-                                                <button class="btn btn-info" type="button" id="btn-addBuilding">
+                                                <button class="btn btn-info" type="button" id="btn-AddOrUpdateBuilding">
                                                     Cập nhật tòa nhà
                                                 </button>
-                                                <button class="btn btn-warning" type="button"> 
+                                                <button class="btn btn-warning" type="button" id="btn-CancelBuilding">
                                                     Hủy thao tác
                                                 </button>
                                             </c:if>
 
                                             <c:if test="${empty buildingEdit.id}">
-                                                <button class="btn btn-info" type="button" id="btn-addBuilding">
+                                                <button class="btn btn-info" type="button" id="btn-AddOrUpdateBuilding">
                                                     Thêm tòa nhà
                                                 </button>
-                                                <button class="btn btn-warning" type="button"> 
+                                                <button class="btn btn-warning" type="button" id="btn-CancelBuilding">
                                                     Hủy thao tác
                                                 </button>
                                             </c:if>
                                         </div>
                                     </div>
+
+                                    <form:hidden path="id" id="buildingId"/>
                                 </div>
                             </div>
                         </form:form>
@@ -322,10 +320,45 @@
     </div><!-- /.main-container -->
 
     <script>
-        $('#btn-addBuilding').click(function (e) {
-            e.preventDefault();
+        $('#btn-AddOrUpdateBuilding').click(function() {
+            var data = {};
+            var typeCode = [];
+            var formData = $('#form-edit').serializeArray();
 
-            $('#listForm').submit()
+            $.each(formData, function(i, v) {
+                if (v.name != 'typeCode') {
+                    data["" + v.name + ""] = v.value;
+                } else {
+                    typeCode.push(v.value);
+                }
+            })
+
+            data['typeCode'] = typeCode;
+
+            // Call API
+            $.ajax({
+                type: "POST",
+                url: "${buildingAPI}",
+                data: JSON.stringify(data),
+                contentType: "application/json",
+                dataType: "JSON",
+
+                success: function (response) {
+                    console.log("Add building success!");
+                    console.log(response);
+                },
+
+                error: function (xhr, status, error) {
+                    console.log("Error!");
+                    console.log(xhr.responseText);
+                    console.log(status);
+                    console.log(error);
+                }
+            });
+        });
+
+        $('#btn-CancelBuilding').click(function() {
+            window.location.href = "<c:url value='/admin/building-list'/>";
         });
     </script>
     

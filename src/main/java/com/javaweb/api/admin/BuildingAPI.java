@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class BuildingAPI {
 
     @PostMapping
-    public void addOrUpdateBuilding(@RequestBody BuildingDTO buildingDTO) {
-
+    public BuildingDTO addOrUpdateBuilding(@RequestBody BuildingDTO buildingDTO) {
+        return buildingDTO;
     }
 }
