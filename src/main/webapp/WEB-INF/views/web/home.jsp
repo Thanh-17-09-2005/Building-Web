@@ -97,7 +97,7 @@
                             </div>
                         </div>
                         <div class="carousel-item">
-                            <div class="img-slideshow"><img src="https://media.tapchitaichinh.vn/images/upload/hoangthuviet/04202019/bat-dong-san.jpg"
+                            <div class="img-slideshow"><img src="https://datxanhmientrung.com/uploads/2026/01/1768201210071-jqomti.webp"
                                                             alt=""></div>
                             <div class="carousel-caption d-none d-md-block">
                                 <!-- <h5>Cho thuê căn hộ chung cư Saigon Mia</h5>
