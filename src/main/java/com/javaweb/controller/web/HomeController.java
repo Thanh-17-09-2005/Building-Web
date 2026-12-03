@@ -1,7 +1,7 @@
 package com.javaweb.controller.web;
 
 import com.javaweb.model.request.BuildingSearchRequest;
-import com.javaweb.utils.DistrictCode;
+import com.javaweb.enums.DistrictCode;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.authentication.logout.SecurityContextLogoutHandler;
@@ -28,7 +28,7 @@ public class HomeController {
 	public ModelAndView homePage(BuildingSearchRequest buildingSearchRequest, HttpServletRequest request) {
 		ModelAndView mav = new ModelAndView("web/home");
         mav.addObject("modelSearch", buildingSearchRequest);
-        mav.addObject("districts", DistrictCode.type());
+        mav.addObject("districts", DistrictCode.district());
 		return mav;
 	}
 
