@@ -343,18 +343,7 @@
                         </thead>
 
                         <tbody>
-                            <tr>
-                                <td class="center">
-                                    <input type="checkbox" id="checkbox-1" value="1">
-                                </td>
-                                <td class="center">Mai Đình Ninh</td>
-                            </tr>
-                            <tr>
-                                <td class="center">
-                                    <input type="checkbox" id="checkbox-2" value="2">
-                                </td> 
-                                <td class="center">Hoàng Thị Luyên</td>
-                            </tr>
+
                         </tbody>
                     </table>
 
@@ -377,23 +366,81 @@
             $('#listForm').submit()
         });
 
+        // Load staff list when click assignment button
         function assignmentBuilding(buildingId) {
             $('#buildingId').val(buildingId);
             $('#assignmentBuildingModal').modal();
+            loadStaff(buildingId);
         }
 
+        function loadStaff(buildingId) {
+            $.ajax({
+                type: "GET",
+                url: "${buildingAPI}/" + buildingId + "/staffs",
+                dataType: "json",
+                success: function (response) {
+                    var row = '';
+
+                    $.each(response.data, function (index, item) {
+                        row += '<tr>';
+                        row += '<td class="center"><input type="checkbox" value=' + item.staffId + ' id="checkbox-' + item.staffId + '" ' + item.checked + '></td>';
+                        row += '<td class="center">' + item.fullName + '</td>';
+                        row += '</tr>';
+                    });
+
+                    $('#staffList tbody').html(row);
+
+                    console.info("Load staff success!");
+                },
+                error: function (xhr, status, error) {
+                    console.log("Error!");
+                    console.log(xhr.responseText);
+                    console.log(status);
+                    console.log(error);
+                    window.location.href = "<c:url value='/admin/building-list?message=error'/>"
+                }
+            });
+        }
+
+        // Assign building to employee
         $('#btn-assignmentBuilding').click(function(e) {
             e.preventDefault();
 
             var data = {};
             data['buildingId'] = $('#buildingId').val();
 
-            var staffs = $('#staffList').find('tbody input[type = checkbox]:checked').map(function() {
+            data['staffs'] = $('#staffList').find('tbody input[type = checkbox]:checked').map(function() {
                 return $(this).val();
             }).get();
 
-            data['staffs'] = staffs;
+            if (data['staffs'].length > 0) {
+                assignBuildingToEmployee(data);
+                $('#assignmentBuildingModal').modal('hide');
+                alert('Giao tòa nhà thành công!');
+            } else {
+                alert('Vui lòng chọn ít nhất một nhân viên để giao tòa nhà.');
+            }
         });
+
+        function assignBuildingToEmployee(data) {
+            $.ajax({
+                type: "POST",
+                url: "${buildingAPI}/assignment",
+                data: JSON.stringify(data),
+                contentType: "application/json",
+                dataType: "json",
+                success: function (response) {
+                    console.info("Giao thành công!");
+                },
+                error: function (xhr, status, error) {
+                    console.info("Giao tòa nhà không thành công!")
+                    console.log(xhr.responseText);
+                    console.log(status);
+                    console.log(error);
+                    window.location.href = "<c:url value='/admin/building-list?message=error'/>"
+                }
+            });
+        }
 
         // Delete one building
         function deleteOneBuilding(id) {
@@ -423,9 +470,7 @@
                 $.ajax({
                     type: "DELETE",
                     url: "${buildingAPI}/" + buildingList,
-                    data: JSON.stringify(buildingList),
-                    contentType: "application/json",
-                    dataType: "JSON",
+                    dataType: "json",
 
                     success: function (response) {
                         console.log("Delete building success!");
