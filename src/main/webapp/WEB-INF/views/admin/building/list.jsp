@@ -67,18 +67,18 @@
     
                                 <div class="widget-body">
                                     <div class="widget-main">
-                                        <form:form id="listForm" modelAttribute="modelSearch" action="${buildingListURL}" method="GET">
+                                        <form:form id="listForm" modelAttribute="buildingSearch" action="${buildingListURL}" method="GET">
                                             <div class="row">
                                                 <div class="form-group">
                                                     <div class="col-xs-12">
                                                         <div class="col-xs-6">
                                                             <label class="name">Tên tòa nhà</label>
-                                                            <!-- <input id="name" type="text" class="form-control" name="name" value="${modelSearch.name}"> -->
+                                                            <!-- <input id="name" type="text" class="form-control" name="name" value="${buildingSearch.name}"> -->
                                                             <form:input class="form-control" path="name"/>
                                                         </div>
                                                         <div class="col-xs-6">
                                                             <label class="name">Diện tích sàn</label>
-                                                            <!-- <input type="number" class="form-control" name="floorArea" value="${modelSearch.floorArea}"> -->
+                                                            <!-- <input type="number" class="form-control" name="floorArea" value="${buildingSearch.floorArea}"> -->
                                                             <form:input class="form-control" path="floorArea"/>
                                                         </div>
                                                     </div>
@@ -95,7 +95,7 @@
                                                         </div>
                                                         <div class="col-xs-5">
                                                             <label class="name">Phường</label>
-                                                            <!-- <input type="text" class="form-control" name="ward" value="${modelSearch.ward}"> -->
+                                                            <!-- <input type="text" class="form-control" name="ward" value="${buildingSearch.ward}"> -->
                                                             <form:input class="form-control" path="ward"/>
                                                         </div>
                                                         <div class="col-xs-5">
@@ -110,17 +110,17 @@
                                                     <div class="col-xs-12">
                                                         <div class="col-xs-4">
                                                             <label class="name">Số tầng hầm</label>
-                                                            <!-- <input type="number" class="form-control" name="numberOfBasement" value="${modelSearch.numberOfBasement}"> -->
+                                                            <!-- <input type="number" class="form-control" name="numberOfBasement" value="${buildingSearch.numberOfBasement}"> -->
                                                             <form:input class="form-control" path="numberOfBasement"/>
                                                         </div>
                                                         <div class="col-xs-4">
                                                             <label class="name">Hướng</label>
-                                                            <!-- <input type="text" class="form-control" name="direction" value="${modelSearch.direction}"> -->
+                                                            <!-- <input type="text" class="form-control" name="direction" value="${buildingSearch.direction}"> -->
                                                             <form:input class="form-control" path="direction"/>
                                                         </div>
                                                         <div class="col-xs-4">
                                                             <label class="name">Hạng</label>
-                                                            <!-- <input type="number" class="form-control" name="level" value="${modelSearch.level}"> -->
+                                                            <!-- <input type="number" class="form-control" name="level" value="${buildingSearch.level}"> -->
                                                             <form:input class="form-control" path="level"/>
                                                         </div>
                                                     </div>
@@ -130,22 +130,22 @@
                                                     <div class="col-xs-12">
                                                         <div class="col-xs-3">
                                                             <label class="name">Diện tích từ</label>
-                                                            <!-- <input type="number" class="form-control" name="areaFrom" value="${modelSearch.areaFrom}"> -->
-                                                            <form:input class="form-control" path="areaFrom"/>
+                                                            <!-- <input type="number" class="form-control" name="areaFrom" value="${buildingSearch.rentAreaFrom}"> -->
+                                                            <form:input class="form-control" path="rentAreaFrom"/>
                                                         </div>
                                                         <div class="col-xs-3">
                                                             <label class="name">Diện tích đến</label>
-                                                            <!-- <input type="number" class="form-control" name="areaTo" value="${modelSearch.areaTo}"> -->
-                                                            <form:input class="form-control" path="areaTo"/>
+                                                            <!-- <input type="number" class="form-control" name="areaTo" value="${buildingSearch.rentAreaTo}"> -->
+                                                            <form:input class="form-control" path="rentAreaTo"/>
                                                         </div>
                                                         <div class="col-xs-3">
                                                             <label class="name">Giá thuê từ</label>
-                                                            <!-- <input type="number" class="form-control" name="rentPriceFrom" value="${modelSearch.rentPriceFrom}"> -->
+                                                            <!-- <input type="number" class="form-control" name="rentPriceFrom" value="${buildingSearch.rentPriceFrom}"> -->
                                                             <form:input class="form-control" path="rentPriceFrom"/>
                                                         </div>
                                                         <div class="col-xs-3">
                                                             <label class="name">Giá thuê đến</label>
-                                                            <!-- <input type="number" class="form-control" name="rentPriceTo" value="${modelSearch.rentPriceTo}"> -->
+                                                            <!-- <input type="number" class="form-control" name="rentPriceTo" value="${buildingSearch.rentPriceTo}"> -->
                                                             <form:input class="form-control" path="rentPriceTo"/>
                                                         </div>
                                                     </div>
@@ -155,19 +155,19 @@
                                                     <div class="col-xs-12">
                                                         <div class="col-xs-5">
                                                             <label class="name">Tên quản lý</label>
-                                                            <!-- <input type="text" class="form-control" name="managerName" value="${modelSearch.managerName}"> -->
+                                                            <!-- <input type="text" class="form-control" name="managerName" value="${buildingSearch.managerName}"> -->
                                                             <form:input class="form-control" path="managerName"/>
                                                         </div>
                                                         <div class="col-xs-5">
                                                             <label class="name">Điện thoại quản lý</label>
-                                                            <!-- <input type="text" class="form-control" name="managerPhone" value="${modelSearch.managerPhone}"> -->
+                                                            <!-- <input type="text" class="form-control" name="managerPhone" value="${buildingSearch.managerPhone}"> -->
                                                             <form:input class="form-control" path="managerPhone"/>
                                                         </div>
                                                         <div class="col-xs-2">
                                                             <label class="name">Nhân viên</label>
                                                             <form:select class="form-control" path="staffId">
                                                                 <form:option value="">----Chọn nhân viên----</form:option>
-                                                                <form:options items="${listStaff}"/>
+                                                                <form:options items="${staffs}"/>
                                                             </form:select>
                                                         </div>
                                                     </div>
@@ -176,7 +176,7 @@
                                                 <div class="form-group">
                                                     <div class="col-xs-12">
                                                         <div class="col-xs-6 checkbox-group">
-                                                            <form:checkboxes items="${types}" path="typeCode"/>
+                                                            <form:checkboxes items="${typeCodes}" path="typeCode"/>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -269,7 +269,7 @@
                                 </thead>
     
                                 <tbody>
-                                    <c:forEach var="item" items="${buildingList}">
+                                    <c:forEach var="item" items="${model.listResult}">
                                         <tr>
                                             <td class="center">
                                                 <label class="pos-rel">
@@ -295,7 +295,7 @@
                                                     <button class="btn btn-xs btn-success" title="Giao tòa nhà" onclick="assignmentBuilding(${item.id})">
                                                         <i class="ace-icon glyphicon glyphicon-list"></i>
                                                     </button>
-        
+
                                                     <a href="<c:url value='/admin/building-edit-${item.id}'/>">
                                                         <button class="btn btn-xs btn-info" title="Sửa tòa nhà">
                                                             <i class="ace-icon fa fa-pencil bigger-120"></i>
@@ -311,6 +311,36 @@
                                     </c:forEach>
                                 </tbody>
                             </table>
+
+                            <c:if test="${model.totalPages > 1}">
+                                <c:url var="previousPageUrl" value="/admin/building-list">
+                                    <c:param name="page" value="${model.page - 1}"/>
+                                    <c:param name="searchValue" value="${model.searchValue}"/>
+                                </c:url>
+                                <c:url var="nextPageUrl" value="/admin/building-list">
+                                    <c:param name="page" value="${model.page + 1}"/>
+                                    <c:param name="searchValue" value="${model.searchValue}"/>
+                                </c:url>
+                                <nav class="text-center" aria-label="Phân trang danh sách tòa nhà">
+                                    <ul class="pagination">
+                                        <c:if test="${model.page > 1}">
+                                            <li><a href="${previousPageUrl}" aria-label="Trang trước">&laquo;</a></li>
+                                        </c:if>
+                                        <c:forEach begin="1" end="${model.totalPages}" var="pageNumber">
+                                            <c:url var="pageUrl" value="/admin/building-list">
+                                                <c:param name="page" value="${pageNumber}"/>
+                                                <c:param name="searchValue" value="${model.searchValue}"/>
+                                            </c:url>
+                                            <li class="${pageNumber == model.page ? 'active' : ''}">
+                                                <a href="${pageUrl}">${pageNumber}</a>
+                                            </li>
+                                        </c:forEach>
+                                        <c:if test="${model.page < model.totalPages}">
+                                            <li><a href="${nextPageUrl}" aria-label="Trang tiếp">&raquo;</a></li>
+                                        </c:if>
+                                    </ul>
+                                </nav>
+                            </c:if>
                         </div><!-- /.span -->
                     </div> <!-- ./row -->
                 </div><!-- /.page-content -->

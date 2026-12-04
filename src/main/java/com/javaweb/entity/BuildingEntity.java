@@ -106,8 +106,8 @@ public class BuildingEntity extends BaseEntity{
     )
     private List<UserEntity> userEntities = new ArrayList<>();
 
-//    @OneToMany(fetch = FetchType.LAZY, mappedBy = "buildingEntity", cascade = {CascadeType.MERGE, CascadeType.PERSIST}, orphanRemoval = true)
-//    List<RentAreaEntity> rentAreaEntities = new ArrayList<>();
+    @OneToMany(fetch = FetchType.LAZY, mappedBy = "buildingEntity", cascade = {CascadeType.MERGE, CascadeType.PERSIST}, orphanRemoval = true)
+    List<RentAreaEntity> rentAreaEntities = new ArrayList<>();
 
 
     public String getName() {
@@ -358,11 +358,11 @@ public class BuildingEntity extends BaseEntity{
         this.userEntities = userEntities;
     }
 
-//    public List<RentAreaEntity> getRentAreaEntities() {
-//        return rentAreaEntities;
-//    }
-//
-//    public void setRentAreaEntities(List<RentAreaEntity> rentAreaEntities) {
-//        this.rentAreaEntities = rentAreaEntities;
-//    }
+    public List<RentAreaEntity> getRentAreaEntities() {
+        return rentAreaEntities;
+    }
+
+    public void setRentAreaEntities(List<RentAreaEntity> rentAreaEntities) {
+        this.rentAreaEntities = rentAreaEntities;
+    }
 }

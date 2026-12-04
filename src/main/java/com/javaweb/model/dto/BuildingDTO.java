@@ -32,7 +32,7 @@ public class BuildingDTO extends AbstractDTO<BuildingDTO> {
     private String managerPhone;
     private Long rentPrice;
     private String serviceFee;
-    private double brokerageFee;
+    private Double brokerageFee;
     private String image;
     private String imageBase64;
     private String imageName;

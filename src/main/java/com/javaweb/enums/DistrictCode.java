@@ -32,7 +32,7 @@ public enum DistrictCode {
         return districtName;
     }
 
-    public static Map<String, String> district(){
+    public static Map<String, String> getDistrict(){
         Map<String, String> districts = new TreeMap<>();
 
         for(DistrictCode district : DistrictCode.values()) {

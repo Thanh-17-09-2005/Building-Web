@@ -1,10 +1,11 @@
 package com.javaweb.model.request;
 
 import com.javaweb.model.dto.AbstractDTO;
+import com.javaweb.model.response.BuildingSearchResponse;
 
 import java.util.List;
 
-public class BuildingSearchRequest extends AbstractDTO<BuildingSearchRequest> {
+public class BuildingSearchRequest extends AbstractDTO<BuildingSearchResponse> {
     private String name;
     private Long floorArea;
     private String district;
@@ -13,8 +14,8 @@ public class BuildingSearchRequest extends AbstractDTO<BuildingSearchRequest> {
     private Long numberOfBasement;
     private String direction;
     private Long level;
-    private Long areaFrom;
-    private Long areaTo;
+    private Long rentAreaFrom;
+    private Long rentAreaTo;
     private Long rentPriceFrom;
     private Long rentPriceTo;
     private String managerName;
@@ -111,20 +112,20 @@ public class BuildingSearchRequest extends AbstractDTO<BuildingSearchRequest> {
         this.rentPriceTo = rentPriceTo;
     }
 
-    public Long getAreaFrom() {
-        return areaFrom;
+    public Long getRentAreaFrom() {
+        return rentAreaFrom;
     }
 
-    public void setAreaFrom(Long areaFrom) {
-        this.areaFrom = areaFrom;
+    public void setRentAreaFrom(Long areaFrom) {
+        this.rentAreaFrom = areaFrom;
     }
 
-    public Long getAreaTo() {
-        return areaTo;
+    public Long getRentAreaTo() {
+        return rentAreaTo;
     }
 
-    public void setAreaTo(Long areaTo) {
-        this.areaTo = areaTo;
+    public void setRentAreaTo(Long areaTo) {
+        this.rentAreaTo = areaTo;
     }
 
     public Long getStaffId() {

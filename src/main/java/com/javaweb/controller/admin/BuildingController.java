@@ -1,12 +1,15 @@
 package com.javaweb.controller.admin;
 
-import java.util.ArrayList;
-import java.util.List;
-
+import com.javaweb.constant.SystemConstant;
 import com.javaweb.enums.DistrictCode;
 import com.javaweb.enums.TypeCode;
+import com.javaweb.service.IBuildingService;
 import com.javaweb.service.IUserService;
+import com.javaweb.utils.MessageUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
@@ -19,53 +22,35 @@ import com.javaweb.model.response.BuildingSearchResponse;
 
 import jakarta.servlet.http.HttpServletRequest;
 
+import java.util.Map;
+
 @Controller(value="buildingControllerOfAdmin")
 public class BuildingController {
     @Autowired
-    private IUserService userService;
+    private IUserService iUserService;
+
+    @Autowired
+    private IBuildingService iBuildingService;
+
+    @Autowired
+    private MessageUtils messageUtils;
 
     @GetMapping(value = "/admin/building-list")
-    public ModelAndView buildingList(@ModelAttribute BuildingSearchRequest buildingSearchRequest, HttpServletRequest request) {
+    public ModelAndView buildingList(@ModelAttribute(SystemConstant.MODEL) BuildingSearchRequest buildingSearchRequest, HttpServletRequest request) {
         ModelAndView mav = new ModelAndView("admin/building/list");
 
-        mav.addObject("modelSearch", buildingSearchRequest);
+        mav.addObject("buildingSearch", buildingSearchRequest);
+        mav.addObject("staffs", iUserService.getStaffs());
+        mav.addObject("districts", DistrictCode.getDistrict());
+        mav.addObject("typeCodes", TypeCode.type());
+        mav.addObject("buildings", iBuildingService.searchBuilding(buildingSearchRequest));
 
-        // Lấy dữ liệu từ repository xong
-        
-        // Ví dụ gán cứng 
-        List<BuildingSearchResponse> responses = new ArrayList<>();
+        Page<BuildingSearchResponse> buildingSearchResponsePage = iBuildingService.getBuildings(buildingSearchRequest, PageRequest.of(buildingSearchRequest.getPage() - 1, buildingSearchRequest.getMaxPageItems()));
 
-        BuildingSearchResponse building1 = new BuildingSearchResponse();
-        building1.setId(3L);
-        building1.setName("Royal City Tower");
-        building1.setAddress("Đường Nguyễn Trãi, Phường Nhân Chính, Quận Thanh Xuân");
-        building1.setNumberOfBasement(4L);
-        building1.setManagerName("Anh Thành");
-        building1.setManagerPhone("0565701208");
-        building1.setFloorArea(100L);
-        building1.setRentArea("100, 200, 500");
-        building1.setRentPrice(15L);
+        buildingSearchRequest.setTotalItems(iBuildingService.countTotalItem());
+        buildingSearchRequest.setListResult(buildingSearchResponsePage.getContent());
 
-        BuildingSearchResponse building2 = new BuildingSearchResponse();
-        building2.setId(5L);
-        building2.setName("Hồ Gươm Plaza");
-        building2.setAddress("Đường Trần Phú, Phường Mộ Lao, Quận Hà Đông");
-        building2.setNumberOfBasement(3L);
-        building2.setManagerName("Anh Công");
-        building2.setManagerPhone("0353063228");
-        building2.setFloorArea(200L);
-        building2.setRentArea("300, 400, 250");
-        building2.setRentPrice(12L);
-
-        responses.add(building1);
-        responses.add(building2);
-
-        mav.addObject("buildingList", responses);
-
-        mav.addObject("listStaff", userService.getStaffs());
-
-        mav.addObject("districts", DistrictCode.district());
-        mav.addObject("types", TypeCode.type());
+        initMessageResponse(mav, request);
 
         return mav;
     }
@@ -75,8 +60,8 @@ public class BuildingController {
         ModelAndView mav = new ModelAndView("admin/building/edit");
 
         mav.addObject("buildingEdit", buildingDTO);
-        mav.addObject("districts", DistrictCode.district());
-        mav.addObject("types", TypeCode.type());
+        mav.addObject("districts", DistrictCode.getDistrict());
+        mav.addObject("typeCodes", TypeCode.type());
 
         return mav;
     }
@@ -91,9 +76,20 @@ public class BuildingController {
         buildingDTO.setName("Mai Đình Thành");
 
         mav.addObject("buildingEdit", buildingDTO);
-        mav.addObject("districts", DistrictCode.district());
-        mav.addObject("types", TypeCode.type());
+        mav.addObject("districts", DistrictCode.getDistrict());
+        mav.addObject("typeCodes", TypeCode.type());
 
         return mav;
+    }
+
+    private void initMessageResponse(ModelAndView mav, HttpServletRequest request) {
+        String message = request.getParameter("message");
+
+        if (message != null && StringUtils.isNotEmpty(message)) {
+            Map<String, String> messageMap = messageUtils.getMessage(message);
+
+            mav.addObject(SystemConstant.ALERT, messageMap.get(SystemConstant.ALERT));
+            mav.addObject(SystemConstant.MESSAGE_RESPONSE, messageMap.get(SystemConstant.MESSAGE_RESPONSE));
+        }
     }
 }

@@ -28,7 +28,7 @@ public class HomeController {
 	public ModelAndView homePage(BuildingSearchRequest buildingSearchRequest, HttpServletRequest request) {
 		ModelAndView mav = new ModelAndView("web/home");
         mav.addObject("modelSearch", buildingSearchRequest);
-        mav.addObject("districts", DistrictCode.district());
+        mav.addObject("districts", DistrictCode.getDistrict());
 		return mav;
 	}
 
