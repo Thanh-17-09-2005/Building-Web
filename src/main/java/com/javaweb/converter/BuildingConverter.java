@@ -9,6 +9,7 @@ import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
@@ -38,7 +39,19 @@ public class BuildingConverter {
     public BuildingEntity convertToEntity(BuildingDTO buildingDTO) {
         BuildingEntity buildingEntity = modelMapper.map(buildingDTO, BuildingEntity.class);
 
-        List<RentAreaEntity> rentAreaEntities = Arrays.stream(buildingDTO.getRentArea().split(","))
+        List<String> typeCodes = buildingDTO.getTypeCode();
+
+        if (typeCodes != null && !typeCodes.isEmpty()) {
+            buildingEntity.setTypeCode(String.join(",", typeCodes));
+        }
+
+        String rentArea = buildingDTO.getRentArea();
+        List<RentAreaEntity> rentAreaEntities = new ArrayList<>();
+
+        if (rentArea != null && !rentArea.isBlank()) {
+            rentAreaEntities = Arrays.stream(rentArea.split(","))
+                .map(String::trim)
+                .filter(value -> !value.isEmpty())
                 .map(value -> {
                     RentAreaEntity rentAreaEntity = new RentAreaEntity();
 
@@ -48,6 +61,7 @@ public class BuildingConverter {
                     return rentAreaEntity;
                 })
                 .collect(Collectors.toList());
+        }
 
         buildingEntity.setRentAreaEntities(rentAreaEntities);
 

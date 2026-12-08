@@ -269,7 +269,7 @@
                                 </thead>
     
                                 <tbody>
-                                    <c:forEach var="item" items="${model.listResult}">
+                                    <c:forEach var="item" items="${buildings}"> <!--- items="${model.listResult} --->
                                         <tr>
                                             <td class="center">
                                                 <label class="pos-rel">
@@ -312,35 +312,35 @@
                                 </tbody>
                             </table>
 
-                            <c:if test="${model.totalPages > 1}">
-                                <c:url var="previousPageUrl" value="/admin/building-list">
-                                    <c:param name="page" value="${model.page - 1}"/>
-                                    <c:param name="searchValue" value="${model.searchValue}"/>
-                                </c:url>
-                                <c:url var="nextPageUrl" value="/admin/building-list">
-                                    <c:param name="page" value="${model.page + 1}"/>
-                                    <c:param name="searchValue" value="${model.searchValue}"/>
-                                </c:url>
-                                <nav class="text-center" aria-label="Phân trang danh sách tòa nhà">
-                                    <ul class="pagination">
-                                        <c:if test="${model.page > 1}">
-                                            <li><a href="${previousPageUrl}" aria-label="Trang trước">&laquo;</a></li>
-                                        </c:if>
-                                        <c:forEach begin="1" end="${model.totalPages}" var="pageNumber">
-                                            <c:url var="pageUrl" value="/admin/building-list">
-                                                <c:param name="page" value="${pageNumber}"/>
-                                                <c:param name="searchValue" value="${model.searchValue}"/>
-                                            </c:url>
-                                            <li class="${pageNumber == model.page ? 'active' : ''}">
-                                                <a href="${pageUrl}">${pageNumber}</a>
-                                            </li>
-                                        </c:forEach>
-                                        <c:if test="${model.page < model.totalPages}">
-                                            <li><a href="${nextPageUrl}" aria-label="Trang tiếp">&raquo;</a></li>
-                                        </c:if>
-                                    </ul>
-                                </nav>
-                            </c:if>
+<%--                            <c:if test="${model.totalPages > 1}">--%>
+<%--                                <c:url var="previousPageUrl" value="/admin/building-list">--%>
+<%--                                    <c:param name="page" value="${model.page - 1}"/>--%>
+<%--                                    <c:param name="searchValue" value="${model.searchValue}"/>--%>
+<%--                                </c:url>--%>
+<%--                                <c:url var="nextPageUrl" value="/admin/building-list">--%>
+<%--                                    <c:param name="page" value="${model.page + 1}"/>--%>
+<%--                                    <c:param name="searchValue" value="${model.searchValue}"/>--%>
+<%--                                </c:url>--%>
+<%--                                <nav class="text-center" aria-label="Phân trang danh sách tòa nhà">--%>
+<%--                                    <ul class="pagination">--%>
+<%--                                        <c:if test="${model.page > 1}">--%>
+<%--                                            <li><a href="${previousPageUrl}" aria-label="Trang trước">&laquo;</a></li>--%>
+<%--                                        </c:if>--%>
+<%--                                        <c:forEach begin="1" end="${model.totalPages}" var="pageNumber">--%>
+<%--                                            <c:url var="pageUrl" value="/admin/building-list">--%>
+<%--                                                <c:param name="page" value="${pageNumber}"/>--%>
+<%--                                                <c:param name="searchValue" value="${model.searchValue}"/>--%>
+<%--                                            </c:url>--%>
+<%--                                            <li class="${pageNumber == model.page ? 'active' : ''}">--%>
+<%--                                                <a href="${pageUrl}">${pageNumber}</a>--%>
+<%--                                            </li>--%>
+<%--                                        </c:forEach>--%>
+<%--                                        <c:if test="${model.page < model.totalPages}">--%>
+<%--                                            <li><a href="${nextPageUrl}" aria-label="Trang tiếp">&raquo;</a></li>--%>
+<%--                                        </c:if>--%>
+<%--                                    </ul>--%>
+<%--                                </nav>--%>
+<%--                            </c:if>--%>
                         </div><!-- /.span -->
                     </div> <!-- ./row -->
                 </div><!-- /.page-content -->

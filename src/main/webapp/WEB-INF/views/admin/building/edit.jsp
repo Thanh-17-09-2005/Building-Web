@@ -27,7 +27,7 @@
                     <script type="text/javascript">
                         try{ace.settings.check('breadcrumbs' , 'fixed')}catch(e){}
                     </script>
-                    <form:form modelAttribute="buildingEdit" method="GET"> <!-- + -->
+                    <form:form modelAttribute="buildingEdit"> <!-- + -->
                         <c:if test="${not empty buildingEdit.id}"> <!-- + -->
                             <ul class="breadcrumb">
                                 <li>
@@ -56,7 +56,7 @@
                 </div>
 
                 <div class="page-content">
-                    <form:form class="page-header" modelAttribute="buildingEdit" method="GET"> <!-- + -->
+                    <form:form class="page-header" modelAttribute="buildingEdit"> <!-- + -->
                         <c:if test="${not empty buildingEdit.id}"> <!-- + -->
                             <h1 style="font-family: Arial, Helvetica, sans-serif;">
                                 Cập nhật tòa nhà
@@ -79,7 +79,7 @@
 
                     <!-- Thêm hoặc cập nhật tòa nhà -->
                     <div class="row" style="font-family: Arial, Helvetica, sans-serif;">
-                        <form:form id="form-edit" modelAttribute="buildingEdit" method="GET">
+                        <form:form id="form-edit" modelAttribute="buildingEdit" method="POST">
                             <div class="col-xs-12">
                                 <div class="form-horizontal">
                                     <div class="form-group">
@@ -269,13 +269,10 @@
 
                                     <div class="form-group">
                                         <label class="col-xs-3">Loại tòa nhà</label>
-                                        <div class="col-xs-9">
-                                            <c:forEach var="item" items="${types}">
-                                                <label style="margin-right: 20px; font-weight: normal;">
-                                                    <form:checkbox path="typeCode" value="${item.key}"/>
-                                                    ${item.value}
-                                                </label>
-                                            </c:forEach>
+                                        <div class="col-xs-3" id="typeCode" style="display: flex; flex-direction: row; justify-content: space-between;">
+                                            <c:if test="${empty buildingEdit.id}">
+                                                <form:checkboxes items="${typeCodes}" path="typeCode"/>
+                                            </c:if>
                                         </div>
                                     </div>
 
@@ -336,6 +333,11 @@
 
             if (typeCode.length > 0) {
                 addOrUpdateBuilding(data);
+                if ($('#buildingId').val()) {
+                    alert("Cập nhật tòa nhà thành công!");
+                } else {
+                    alert("Thêm tòa nhà thành công!");
+                }
             } else {
                 alert("Vui lòng không để trống loại tòa nhà!");
                 window.location.href = "<c:url value='/admin/building-edit?typeCode=require'/>";
@@ -349,14 +351,20 @@
                 url: "${buildingAPI}",
                 data: JSON.stringify(data),
                 contentType: "application/json",
-                dataType: "JSON",
-
+                dataType: "json",
                 success: function (response) {
-                    console.log("Add building success!");
+                    if ($('#buildingId').val()) {
+                        window.location.href = "/admin/building-list?message=success";
+                        console.log("Update building success!");
+                    } else {
+                        window.location.href = "/admin/building-list?message=fail";
+                        console.log("Add building success!");
+                    }
+
                     console.log(response);
                 },
-
                 error: function (xhr, status, error) {
+                    window.location.href = "/admin/building-edit?message=fail";
                     console.log("Error!");
                     console.log(xhr.responseText);
                     console.log(status);
@@ -368,6 +376,40 @@
         $('#btn-CancelBuilding').click(function() {
             window.location.href = "<c:url value='/admin/building-list'/>";
         });
+
+        function loadTypeCode(buildingId){
+            $.ajax({
+                url: "${buildingAPI}/" + buildingId + "/types",
+                type: "GET",
+                dataType: 'json',
+                success: function (response) {
+                    var row = '';
+
+                    $.each(response.data, function (index, item) {
+                        row += '<span>';
+                        row += '<input type="checkbox" name="typeCode" value="' + item.typeCode + '" ' + item.checked + '>';
+                        row += '<label>' + item.typeName + '</label>';
+                        row += '</span>';
+                    });
+
+                    $('#typeCode').html(row);
+
+                    console.info("Load type code success!");
+                },
+                error: function (xhr, status, error) {
+                    console.log("Error!");
+                    console.log(xhr.responseText);
+                    console.log(status);
+                    console.log(error);
+                }
+            });
+        }
+
+        var buildingId = $('#buildingId').val();
+
+        if (buildingId) {
+            loadTypeCode(buildingId);
+        }
     </script>
     
     <script src="<c:url value='/admin/assets/js/bootstrap.min.js'/>"></script>

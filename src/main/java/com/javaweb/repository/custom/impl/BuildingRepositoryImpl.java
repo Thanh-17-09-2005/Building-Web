@@ -138,15 +138,19 @@ public class BuildingRepositoryImpl implements BuildingRepositoryCustom {
 
             where.append(") ");
         }
+
         if (staffId != null){
             where.append(" AND ab.staffid = " + staffId + " ");
         }
 
         if (typeCode != null && !typeCode.isEmpty()) {
-            where.append(" AND b.type IN(");
+            where.append(" AND ");
 
-            String query = typeCode.stream().map(it -> "'" + it + "'").collect(Collectors.joining(","));
+            String query = typeCode.stream()
+                    .map(it -> " FIND_IN_SET('" + it + "', b.type) > 0 ")
+                    .collect(Collectors.joining(" OR "));
 
+            where.append(" ( ");
             where.append(query);
             where.append(") ");
         }

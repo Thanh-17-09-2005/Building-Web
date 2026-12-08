@@ -13,11 +13,11 @@ import java.util.List;
 @RequestMapping("/api/building")
 public class BuildingAPI {
     @Autowired
-    private IBuildingService buildingService;
+    private IBuildingService iBuildingService;
 
     @PostMapping
-    public BuildingDTO addOrUpdateBuilding(@RequestBody BuildingDTO buildingDTO) {
-        return buildingDTO;
+    public void addOrUpdateBuilding(@RequestBody BuildingDTO buildingDTO) {
+        iBuildingService.addOrUpdateBuilding(buildingDTO);
     }
 
     @DeleteMapping("{ids}")
@@ -28,7 +28,12 @@ public class BuildingAPI {
 
     @GetMapping("/{id}/staffs")
     public ResponseDTO loadStaffs(@PathVariable Long id) {
-        return buildingService.listStaffs(id);
+        return iBuildingService.listStaffs(id);
+    }
+
+    @GetMapping("/{id}/types")
+    public ResponseDTO loadTypeCodes(@PathVariable Long id) {
+        return iBuildingService.listTypeCode(id);
     }
 
     @PostMapping("/assignment")

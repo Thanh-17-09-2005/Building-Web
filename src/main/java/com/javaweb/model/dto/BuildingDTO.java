@@ -195,11 +195,11 @@ public class BuildingDTO extends AbstractDTO<BuildingDTO> {
         this.serviceFee = serviceFee;
     }
 
-    public double getBrokerageFee() {
+    public Double getBrokerageFee() {
         return brokerageFee;
     }
 
-    public void setBrokerageFee(double brokerageFee) {
+    public void setBrokerageFee(Double brokerageFee) {
         this.brokerageFee = brokerageFee;
     }
 

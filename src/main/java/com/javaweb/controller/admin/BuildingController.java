@@ -70,10 +70,7 @@ public class BuildingController {
     public ModelAndView buildingEdit(@PathVariable("id") Long id, HttpServletRequest request) {
         ModelAndView mav = new ModelAndView("admin/building/edit");
 
-        // Xuống DB tìm building theo id
-        BuildingDTO buildingDTO = new BuildingDTO();
-        buildingDTO.setId(id);
-        buildingDTO.setName("Mai Đình Thành");
+        BuildingDTO buildingDTO = iBuildingService.findBuildingById(id);
 
         mav.addObject("buildingEdit", buildingDTO);
         mav.addObject("districts", DistrictCode.getDistrict());

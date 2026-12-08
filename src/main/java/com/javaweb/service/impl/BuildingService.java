@@ -5,10 +5,13 @@ import com.javaweb.converter.BuildingConverter;
 import com.javaweb.converter.BuildingSearchBuilderConverter;
 import com.javaweb.entity.BuildingEntity;
 import com.javaweb.entity.UserEntity;
+import com.javaweb.enums.TypeCode;
+import com.javaweb.model.dto.BuildingDTO;
 import com.javaweb.model.request.BuildingSearchRequest;
 import com.javaweb.model.response.BuildingSearchResponse;
 import com.javaweb.model.response.ResponseDTO;
 import com.javaweb.model.response.StaffResponseDTO;
+import com.javaweb.model.response.TypeCodeResponseDTO;
 import com.javaweb.repository.BuildingRepository;
 import com.javaweb.repository.UserRepository;
 import com.javaweb.service.IBuildingService;
@@ -18,7 +21,9 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class BuildingService implements IBuildingService {
@@ -84,6 +89,54 @@ public class BuildingService implements IBuildingService {
         responseDTO.setMessage("Success");
 
         return responseDTO;
+    }
+
+    @Override
+    public BuildingDTO findBuildingById(Long id) {
+        BuildingEntity buildingEntity = buildingRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Building not found"));
+
+        return buildingConverter.convertToDTO(buildingEntity);
+    }
+
+    @Override
+    public ResponseDTO listTypeCode(Long buildingId) {
+        BuildingEntity buildingEntity = buildingRepository.findById(buildingId)
+                .orElseThrow(() -> new RuntimeException("Building not found"));
+
+        List<String> currentTypeCode = Arrays.stream(buildingEntity.getTypeCode().split(",")).toList();
+
+        Map<String, String> typeCodeList = TypeCode.type();
+
+        List<TypeCodeResponseDTO> list = new ArrayList<>();
+
+        for (Map.Entry<String, String> it : typeCodeList.entrySet()) {
+            TypeCodeResponseDTO typeCodeResponseDTO = new TypeCodeResponseDTO();
+
+            if (currentTypeCode.contains(it.getKey())) {
+                typeCodeResponseDTO.setChecked("checked");
+            } else {
+                typeCodeResponseDTO.setChecked("");
+            }
+
+            typeCodeResponseDTO.setTypeCode(it.getKey());
+            typeCodeResponseDTO.setTypeName(it.getValue());
+
+            list.add(typeCodeResponseDTO);
+        }
+
+        ResponseDTO responseDTO = new ResponseDTO();
+
+        responseDTO.setData(list);
+        responseDTO.setMessage("Success");
+
+        return responseDTO;
+    }
+
+    @Override
+    public void addOrUpdateBuilding(BuildingDTO buildingDTO) {
+        BuildingEntity buildingEntity = buildingConverter.convertToEntity(buildingDTO);
+        buildingRepository.save(buildingEntity);
     }
 
     @Override
