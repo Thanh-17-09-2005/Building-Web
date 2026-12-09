@@ -1,5 +1,6 @@
 package com.javaweb.service;
 
+import com.javaweb.model.dto.AssignmentBuildingDTO;
 import com.javaweb.model.dto.BuildingDTO;
 import com.javaweb.model.request.BuildingSearchRequest;
 import com.javaweb.model.response.BuildingSearchResponse;
@@ -17,4 +18,6 @@ public interface IBuildingService {
     void addOrUpdateBuilding(BuildingDTO buildingDTO);
     Page<BuildingSearchResponse> getBuildings(BuildingSearchRequest buildingSearchRequest, Pageable pageable);
     int countTotalItem();
+    void deleteBuilding(List<Long> ids);
+    void updateAssignmentBuilding(AssignmentBuildingDTO assignmentBuildingDTO);
 }

@@ -351,20 +351,16 @@
                 url: "${buildingAPI}",
                 data: JSON.stringify(data),
                 contentType: "application/json",
-                dataType: "json",
                 success: function (response) {
                     if ($('#buildingId').val()) {
-                        window.location.href = "/admin/building-list?message=success";
                         console.log("Update building success!");
                     } else {
-                        window.location.href = "/admin/building-list?message=fail";
                         console.log("Add building success!");
                     }
 
                     console.log(response);
                 },
                 error: function (xhr, status, error) {
-                    window.location.href = "/admin/building-edit?message=fail";
                     console.log("Error!");
                     console.log(xhr.responseText);
                     console.log(status);

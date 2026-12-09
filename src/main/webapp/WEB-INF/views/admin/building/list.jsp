@@ -302,7 +302,7 @@
                                                         </button>
                                                     </a>
         
-                                                    <button class="btn btn-xs btn-danger" title="Xóa tòa nhà" onclick="deleteBuilding(${item.id})">
+                                                    <button class="btn btn-xs btn-danger" title="Xóa tòa nhà" onclick="deleteOneBuilding(${item.id})">
                                                         <i class="ace-icon fa fa-trash-o bigger-120"></i>
                                                     </button>
                                                 </div>
@@ -458,7 +458,6 @@
                 url: "${buildingAPI}/assignment",
                 data: JSON.stringify(data),
                 contentType: "application/json",
-                dataType: "json",
                 success: function (response) {
                     console.info("Giao thành công!");
                 },
@@ -496,7 +495,11 @@
 
         // Delete building
         function deleteBuilding(buildingList) {
-            if (confirm('Bạn có chắc chắn muốn xóa các tòa nhà đã chọn?')) {
+            let info = buildingList.length === 1
+                ? 'Bạn có chắc chắn muốn xóa tòa nhà đã chọn?'
+                : 'Bạn có chắc chắn muốn xóa các tòa nhà đã chọn?';
+
+            if (confirm(info)) {
                 $.ajax({
                     type: "DELETE",
                     url: "${buildingAPI}/" + buildingList,

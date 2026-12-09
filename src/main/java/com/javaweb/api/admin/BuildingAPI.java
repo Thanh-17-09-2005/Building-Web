@@ -22,8 +22,7 @@ public class BuildingAPI {
 
     @DeleteMapping("{ids}")
     public void deleteBuilding(@PathVariable List<Long> ids) {
-        // Xuống database để xóa các building theo id
-        System.out.println("ok");
+        iBuildingService.deleteBuilding(ids);
     }
 
     @GetMapping("/{id}/staffs")
@@ -38,6 +37,6 @@ public class BuildingAPI {
 
     @PostMapping("/assignment")
     public void updateAssignmentBuilding(@RequestBody AssignmentBuildingDTO assignmentBuildingDTO) {
-        System.out.println("ok");
+        iBuildingService.updateAssignmentBuilding(assignmentBuildingDTO);
     }
 }

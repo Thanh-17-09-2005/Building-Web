@@ -6,6 +6,7 @@ import com.javaweb.converter.BuildingSearchBuilderConverter;
 import com.javaweb.entity.BuildingEntity;
 import com.javaweb.entity.UserEntity;
 import com.javaweb.enums.TypeCode;
+import com.javaweb.model.dto.AssignmentBuildingDTO;
 import com.javaweb.model.dto.BuildingDTO;
 import com.javaweb.model.request.BuildingSearchRequest;
 import com.javaweb.model.response.BuildingSearchResponse;
@@ -19,6 +20,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -151,5 +153,23 @@ public class BuildingService implements IBuildingService {
     @Override
     public int countTotalItem() {
         return buildingRepository.countTotalItem();
+    }
+
+    @Transactional
+    @Override
+    public void deleteBuilding(List<Long> ids) {
+        buildingRepository.deleteByIdIn(ids);
+    }
+
+    @Override
+    public void updateAssignmentBuilding(AssignmentBuildingDTO assignmentBuildingDTO) {
+        BuildingEntity buildingEntity = buildingRepository.findById(assignmentBuildingDTO.getBuildingId())
+                .orElseThrow(() -> new RuntimeException("Building not found"));
+
+        List<UserEntity> userEntities = userRepository.findByIdIn(assignmentBuildingDTO.getStaffs());
+
+        buildingEntity.setUserEntities(userEntities);
+
+        buildingRepository.save(buildingEntity);
     }
 }
