@@ -87,8 +87,8 @@ public class BuildingEntity extends BaseEntity{
     @Column(name = "map")
     private String map;
 
-    @Column(name = "avatar")
-    private String avatar;
+    @Column(name = "image")
+    private String image;
 
     @Column(name = "managername")
     private String managerName;
@@ -318,12 +318,12 @@ public class BuildingEntity extends BaseEntity{
         this.map = map;
     }
 
-    public String getAvatar() {
-        return avatar;
+    public String getImage() {
+        return image;
     }
 
-    public void setAvatar(String avatar) {
-        this.avatar = avatar;
+    public void setImage(String image) {
+        this.image = image;
     }
 
     public String getManagerName() {

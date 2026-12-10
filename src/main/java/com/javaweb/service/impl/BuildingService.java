@@ -16,16 +16,16 @@ import com.javaweb.model.response.TypeCodeResponseDTO;
 import com.javaweb.repository.BuildingRepository;
 import com.javaweb.repository.UserRepository;
 import com.javaweb.service.IBuildingService;
+import com.javaweb.utils.UploadFileUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Map;
+import java.io.File;
+import java.util.Base64;
+import java.util.*;
 
 @Service
 public class BuildingService implements IBuildingService {
@@ -41,6 +41,8 @@ public class BuildingService implements IBuildingService {
 
     @Autowired
     private BuildingSearchBuilderConverter buildingSearchBuilderConverter;
+    @Autowired
+    private UploadFileUtils uploadFileUtils;
 
 
     @Override
@@ -138,6 +140,17 @@ public class BuildingService implements IBuildingService {
     @Override
     public void addOrUpdateBuilding(BuildingDTO buildingDTO) {
         BuildingEntity buildingEntity = buildingConverter.convertToEntity(buildingDTO);
+
+        Long buildingId = buildingDTO.getId();
+
+        if (buildingId != null) {
+            BuildingEntity updateBuilding = buildingRepository.findById(buildingId)
+                    .orElseThrow(() -> new RuntimeException("Building not found"));
+
+            buildingEntity.setImage(updateBuilding.getImage());
+        }
+
+        saveThumbnail(buildingDTO, buildingEntity);
         buildingRepository.save(buildingEntity);
     }
 
@@ -171,5 +184,25 @@ public class BuildingService implements IBuildingService {
         buildingEntity.setUserEntities(userEntities);
 
         buildingRepository.save(buildingEntity);
+    }
+
+    private void saveThumbnail(BuildingDTO buildingDTO, BuildingEntity buildingEntity) {
+        String path = "/building/" + buildingDTO.getImageName();
+
+        if (buildingDTO.getImageBase64() != null) {
+            if (buildingEntity.getImage() != null) {
+                if (!path.equals(buildingEntity.getImage())) {
+                    File file = new File("D://BE Java Springboot/Projects/sping-boot-web" + buildingEntity.getImage());
+
+                    if (file.exists() && !file.delete()) {
+                        throw new RuntimeException("Cannot delete old image");
+                    }
+                }
+            }
+
+            byte[] bytes = Base64.getDecoder().decode(buildingDTO.getImageBase64());
+            uploadFileUtils.writeOrUpdate(path, bytes);
+            buildingEntity.setImage(path);
+        }
     }
 }

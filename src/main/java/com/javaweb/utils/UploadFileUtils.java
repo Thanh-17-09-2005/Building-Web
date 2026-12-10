@@ -11,15 +11,18 @@ import java.io.IOException;
 public class UploadFileUtils {
 
     public void writeOrUpdate(String path, byte[] bytes) {
-        path = "C://home/office" + path;
+        path = "D:/BE Java Springboot/Projects/sping-boot-web" + path;
+
         File file = new File(StringUtils.substringBeforeLast(path, "/"));
+
         if (!file.exists()) {
-            file.mkdir();
+            file.mkdirs();
         }
+
         try (FileOutputStream fop = new FileOutputStream(path)) {
             fop.write(bytes);
         } catch (IOException e) {
-            e.printStackTrace();
+            throw new RuntimeException("Cannot save image", e);
         }
     }
 }

@@ -8,7 +8,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Thêm tòa nhà</title>
+    <title>Thông tin tòa nhà</title>
     <link rel="stylesheet" href="<c:url value='/admin/assets/css/bootstrap.min.css'/>">
     <link rel="stylesheet" href="<c:url value='/admin/font-awesome/4.5.0/css/font-awesome.min.css'/>">
     <link rel="stylesheet" href="<c:url value='/admin/assets/css/ace.min.css'/>">
@@ -277,6 +277,20 @@
                                     </div>
 
                                     <div class="form-group">
+                                        <label class="col-xs-3 no-padding-right">Hình đại diện</label>
+                                        <input class="col-xs-3 no-padding-right" type="file" id="uploadImage"/>
+                                        <div class="col-xs-3">
+                                            <c:if test="${not empty buildingEdit.image}">
+                                                <c:set var="imagePath" value="/repository${buildingEdit.image}"/>
+                                                <img src="${imagePath}" id="viewImage" width="300px" height="300px" style="margin-top: 50px" alt="Ảnh tòa nhà">
+                                            </c:if>
+                                            <c:if test="${empty buildingEdit.image}">
+                                                <img src="/admin/image/default.png" id="viewImage" width="300px" height="300px" alt="Ảnh mặc định">
+                                            </c:if>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
                                         <div class="col-xs-3"></div>
                                         <div class="col-xs-9">
                                             <c:if test="${not empty buildingEdit.id}">
@@ -286,6 +300,7 @@
                                                 <button class="btn btn-warning" type="button" id="btn-CancelBuilding">
                                                     Hủy thao tác
                                                 </button>
+                                                <img src="/img/loading.gif" style="display: none; height: 100px" id="loading_image">
                                             </c:if>
 
                                             <c:if test="${empty buildingEdit.id}">
@@ -295,6 +310,7 @@
                                                 <button class="btn btn-warning" type="button" id="btn-CancelBuilding">
                                                     Hủy thao tác
                                                 </button>
+                                                <img src="/img/loading.gif" style="display: none; height: 100px" id="loading_image">
                                             </c:if>
                                         </div>
                                     </div>
@@ -316,6 +332,9 @@
     </div><!-- /.main-container -->
 
     <script>
+        var imageBase64 = '';
+        var imageName = '';
+
         $('#btn-AddOrUpdateBuilding').click(function() {
             var data = {};
             var typeCode = [];
@@ -327,9 +346,14 @@
                 } else {
                     typeCode.push(v.value);
                 }
-            })
+            });
 
             data['typeCode'] = typeCode;
+
+            if (imageBase64 !== '') {
+                data['imageBase64'] = imageBase64;
+                data['imageName'] = imageName;
+            }
 
             if (typeCode.length > 0) {
                 addOrUpdateBuilding(data);
@@ -342,6 +366,8 @@
                 alert("Vui lòng không để trống loại tòa nhà!");
                 window.location.href = "<c:url value='/admin/building-edit?typeCode=require'/>";
             }
+
+            $('#loading_image').show();
         });
 
         function addOrUpdateBuilding(data) {
@@ -406,6 +432,32 @@
         if (buildingId) {
             loadTypeCode(buildingId);
         }
+
+        function openImage(input, imageView) {
+            if (input.files && input.files[0]) {
+                var reader = new FileReader();
+
+                reader.onload = function (e) {
+                    $('#' + imageView).attr('src', reader.result);
+                }
+
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        $('#uploadImage').change(function (event) {
+            var reader = new FileReader();
+            var file = $(this)[0].files[0];
+
+            reader.onload = function(e) {
+                imageBase64 = e.target.result;
+                imageName = file.name; // tên hình không dấu, khoảng cách. Đặt theo format sau: a-b-c
+            };
+
+            reader.readAsDataURL(file);
+
+            openImage(this, "viewImage");
+        });
     </script>
     
     <script src="<c:url value='/admin/assets/js/bootstrap.min.js'/>"></script>
