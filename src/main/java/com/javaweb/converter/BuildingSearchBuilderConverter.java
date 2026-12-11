@@ -17,7 +17,7 @@ public class BuildingSearchBuilderConverter {
                 .setManagerPhone(buildingSearchRequest.getManagerPhone())
                 .setFloorArea(buildingSearchRequest.getFloorArea())
                 .setWard(buildingSearchRequest.getWard())
-                .setStreet(buildingSearchRequest.getWard())
+                .setStreet(buildingSearchRequest.getStreet())
                 .setLevel(buildingSearchRequest.getLevel())
                 .setDirection(buildingSearchRequest.getDirection())
                 .setRentAreaFrom(buildingSearchRequest.getRentAreaFrom())

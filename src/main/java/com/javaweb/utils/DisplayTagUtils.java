@@ -1,8 +1,6 @@
 package com.javaweb.utils;
 
 import com.javaweb.model.dto.AbstractDTO;
-import com.javaweb.model.dto.UserDTO;
-
 import org.apache.commons.lang3.StringUtils;
 import org.displaytag.tags.TableTagParameters; //=============
 import org.displaytag.util.ParamEncoder;
@@ -13,17 +11,19 @@ public class DisplayTagUtils {
 
     //private static final Logger log = Logger.getLogger(DisplayTagUtils.class);
 
-    public static void of(HttpServletRequest request, AbstractDTO<UserDTO> dto) {
+    public static <T> void of(HttpServletRequest request, AbstractDTO<T> dto) {
         if (dto != null) {
             String sPage = request.getParameter(new ParamEncoder(dto.getTableId()).encodeParameterName(TableTagParameters.PARAMETER_PAGE));
-            Integer page = 1;
+            int page = 1;
+
             if (StringUtils.isNotBlank(sPage)) {
                 try {
-                    page = Integer.valueOf(sPage);
-                } catch (Exception e) {
-                    //log.error(e.getMessage());
+                    page = Math.max(1, Integer.parseInt(sPage));
+                } catch (NumberFormatException ignored) {
+                    // Keep the first page when the requested page is invalid.
                 }
             }
+
             dto.setPage(page);
         }
     }

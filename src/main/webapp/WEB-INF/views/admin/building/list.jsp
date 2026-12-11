@@ -243,104 +243,90 @@
                     <!-- Bảng danh sách tòa nhà -->
                     <div class="row">
                         <div class="col-xs-12">
-                            <table id="table-list" style="margin: 3em 0;"
-                                class="table table-striped table-bordered table-hover">
-                                <thead>
-                                    <tr>
-                                        <th class="center">
-                                            <label class="pos-rel">
-                                                <input type="checkbox" class="ace" name="checkList" value="">
-                                                <span class="lbl"></span>
-                                            </label>
-                                        </th>
-                                        <th class="text-center">Tên tòa nhà</th>
-                                        <th class="text-center">Địa chỉ</th>
-                                        <th class="text-center">Số tầng hầm</th>
-                                        <th class="text-center">Tên quản lý</th>
-                                        <th class="text-center">Điện thoại quản lý</th>
-                                        <th class="text-center">Diện tích sàn</th>
-                                        <th class="text-center">Diện tích trống</th>
-                                        <th class="text-center">Diện tích thuê</th>
-                                        <th class="text-center">Giá thuê</th>
-                                        <th class="text-center">Phí dịch vụ</th>
-                                        <th class="text-center">Phí môi giới</th>
-                                        <th class="text-center">Thao tác</th>
-                                    </tr>
-                                </thead>
-    
-                                <tbody>
-                                    <c:forEach var="item" items="${buildings}"> <!--- items="${model.listResult} --->
-                                        <tr>
-                                            <td class="center">
-                                                <label class="pos-rel">
-                                                    <input type="checkbox" class="ace" name="check-list" value="${item.id}">
-                                                    <span class="lbl"></span>
-                                                </label>
-                                            </td>
-        
-                                            <td>${item.name}</td>
-                                            <td>${item.address}</td>
-                                            <td class="text-center">${item.numberOfBasement}</td>
-                                            <td class="text-center">${item.managerName}</td>
-                                            <td class="text-center">${item.managerPhone}</td>
-                                            <td class="text-center">${item.floorArea}</td>
-                                            <td class="text-center">${item.emptyArea}</td>
-                                            <td class="text-center">${item.rentArea}</td>
-                                            <td class="text-center">${item.rentPrice}</td>
-                                            <td class="text-center">${item.serviceFee}</td>
-                                            <td class="text-center">${item.brokerageFee}</td>
-        
-                                            <td class="text-center">
-                                                <div class="hidden-sm hidden-xs btn-group">
-                                                    <button class="btn btn-xs btn-success" title="Giao tòa nhà" onclick="assignmentBuilding(${item.id})">
-                                                        <i class="ace-icon glyphicon glyphicon-list"></i>
-                                                    </button>
+                            <display:table name="buildingSearch.listResult" requestURI="${buildingListURL}" size="${buildingSearch.totalItems}"
+                                           pagesize="${buildingSearch.maxPageItems}"
+                                           id="tableList" cellspacing="0" cellpadding="0" partialList="true" export="false" sort="external"
+                                           defaultsort="3" defaultorder="ascending"
+                                           class="table table-striped table-bordered table-hover"
+                                           style="margin: 3em 0;">
 
-                                                    <a href="<c:url value='/admin/building-edit-${item.id}'/>">
-                                                        <button class="btn btn-xs btn-info" title="Sửa tòa nhà">
-                                                            <i class="ace-icon fa fa-pencil bigger-120"></i>
-                                                        </button>
+                                <display:column title="
+                                        <label class='pos-rel'>
+                                            <input type='checkbox' id='checkAll' name='checkList' class='ace'/>
+                                            <span class='lbl'></span>
+                                        </label>" class="center">
+                                    <label class="pos-rel">
+                                        <input type="checkbox" id="checkAll" value="${tableList.id}" name="checkList" class="ace"/>
+                                        <span class="lbl"></span>
+                                    </label>
+                                </display:column>
+
+                                <display:column property="name" title="Tên tòa nhà"/>
+                                <display:column property="address" title="Địa chỉ"/>
+                                <display:column class="text-center" property="numberOfBasement" title="Số tầng hầm" />
+                                <display:column class="text-center" property="managerName" title="Tên quản lý" />
+                                <display:column class="text-center" property="managerPhone" title="Điện thoại quản lý" />
+                                <display:column class="text-center" property="floorArea" title="Diện tích sàn" />
+                                <display:column class="text-center" property="emptyArea" title="Diện tích trống"/>
+                                <display:column class="text-center" property="rentArea" title="Diện tích thuê"/>
+                                <display:column class="text-center" property="rentPrice" title="Giá thuê"/>
+                                <display:column class="text-center" property="serviceFee" title="Phí dịch vụ" />
+                                <display:column class="text-center" property="brokerageFee" title="Phí môi giới" />
+
+                                <display:column title="Thao tác">
+                                    <div class="hidden-sm hidden-xs btn-group">
+                                        <button class="btn btn-xs btn-success" title="Giao toà nhà"
+                                                onclick="assignmentBuilding(${tableList.id})">
+                                            <i class="ace-icon glyphicon glyphicon-list bigger-120"></i>
+                                        </button>
+
+                                        <a class="btn btn-xs btn-info" title="Sửa tòa nhà"
+                                           href="<c:url value="/admin/building-edit-${tableList.id}"/>">
+                                            <i class="ace-icon fa fa-pencil bigger-120"></i>
+                                        </a>
+
+                                        <button class="btn btn-xs btn-danger" onclick="deleteOneBuilding(${tableList.id})" title="Xóa tòa nhà">
+                                            <i class="ace-icon fa fa-trash-o bigger-120"></i>
+                                        </button>
+                                    </div>
+
+                                    <div class="hidden-md hidden-lg">
+                                        <div class="inline pos-rel">
+                                            <button class="btn btn-minier btn-primary dropdown-toggle"
+                                                    data-toggle="dropdown" data-position="auto">
+                                                <i class="ace-icon fa fa-cog icon-only bigger-110"></i>
+                                            </button>
+
+                                            <ul class="dropdown-menu dropdown-only-icon dropdown-yellow dropdown-menu-right dropdown-caret dropdown-close">
+                                                <li>
+                                                    <a href="#" class="tooltip-info" data-rel="tooltip" title="View">
+                                                        <span class="blue">
+                                                            <i class="ace-icon fa fa-search-plus bigger-120"></i>
+                                                        </span>
                                                     </a>
-        
-                                                    <button class="btn btn-xs btn-danger" title="Xóa tòa nhà" onclick="deleteOneBuilding(${item.id})">
-                                                        <i class="ace-icon fa fa-trash-o bigger-120"></i>
-                                                    </button>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                    </c:forEach>
-                                </tbody>
-                            </table>
+                                                </li>
 
-<%--                            <c:if test="${model.totalPages > 1}">--%>
-<%--                                <c:url var="previousPageUrl" value="/admin/building-list">--%>
-<%--                                    <c:param name="page" value="${model.page - 1}"/>--%>
-<%--                                    <c:param name="searchValue" value="${model.searchValue}"/>--%>
-<%--                                </c:url>--%>
-<%--                                <c:url var="nextPageUrl" value="/admin/building-list">--%>
-<%--                                    <c:param name="page" value="${model.page + 1}"/>--%>
-<%--                                    <c:param name="searchValue" value="${model.searchValue}"/>--%>
-<%--                                </c:url>--%>
-<%--                                <nav class="text-center" aria-label="Phân trang danh sách tòa nhà">--%>
-<%--                                    <ul class="pagination">--%>
-<%--                                        <c:if test="${model.page > 1}">--%>
-<%--                                            <li><a href="${previousPageUrl}" aria-label="Trang trước">&laquo;</a></li>--%>
-<%--                                        </c:if>--%>
-<%--                                        <c:forEach begin="1" end="${model.totalPages}" var="pageNumber">--%>
-<%--                                            <c:url var="pageUrl" value="/admin/building-list">--%>
-<%--                                                <c:param name="page" value="${pageNumber}"/>--%>
-<%--                                                <c:param name="searchValue" value="${model.searchValue}"/>--%>
-<%--                                            </c:url>--%>
-<%--                                            <li class="${pageNumber == model.page ? 'active' : ''}">--%>
-<%--                                                <a href="${pageUrl}">${pageNumber}</a>--%>
-<%--                                            </li>--%>
-<%--                                        </c:forEach>--%>
-<%--                                        <c:if test="${model.page < model.totalPages}">--%>
-<%--                                            <li><a href="${nextPageUrl}" aria-label="Trang tiếp">&raquo;</a></li>--%>
-<%--                                        </c:if>--%>
-<%--                                    </ul>--%>
-<%--                                </nav>--%>
-<%--                            </c:if>--%>
+                                                <li>
+                                                    <a href="#" class="tooltip-success" data-rel="tooltip" title="Edit">
+                                                        <span class="green">
+                                                            <i class="ace-icon fa fa-pencil-square-o bigger-120"></i>
+                                                        </span>
+                                                    </a>
+                                                </li>
+
+                                                <li>
+                                                    <a href="#" class="tooltip-error" data-rel="tooltip" title="Delete">
+                                                        <span class="red">
+                                                            <i class="ace-icon fa fa-trash-o bigger-120"></i>
+                                                        </span>
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </display:column>
+                            </display:table>
+
                         </div><!-- /.span -->
                     </div> <!-- ./row -->
                 </div><!-- /.page-content -->
@@ -481,7 +467,7 @@
         $('#btn-deleteAllBuilding').click(function(e) {
             e.preventDefault();
 
-            var buildingList = $('#table-list').find('tbody input[type = checkbox]:checked').map(function() {
+            var buildingList = $('#tableList').find('tbody input[type = checkbox]:checked').map(function() {
                 return $(this).val();
             }).get();
 

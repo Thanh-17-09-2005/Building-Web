@@ -32,7 +32,7 @@ public class BuildingRepositoryImpl implements BuildingRepositoryCustom {
         simpleQuery(buildingSearchBuilder,sql);
         specialQuery(buildingSearchBuilder,sql);
 
-        sql.append(" GROUP BY b.id");
+        sql.append(" GROUP BY b.id; ");
 
         Query query = entityManager.createNativeQuery(sql.toString(), BuildingEntity.class);
 
@@ -67,7 +67,10 @@ public class BuildingRepositoryImpl implements BuildingRepositoryCustom {
                                         .setMaxResults(pageable.getPageSize())
                                         .getResultList();
 
-        return new PageImpl<>(list, pageable, countTotalItem());
+        StringBuilder countSql = new StringBuilder("SELECT COUNT(*) FROM (" + sql + ") AS filtered_buildings");
+        Number total = (Number) entityManager.createNativeQuery(countSql.toString()).getSingleResult();
+
+        return new PageImpl<>(list, pageable, total.longValue());
     }
 
     public void multitableJoin(BuildingSearchBuilder builder, StringBuilder sql){
@@ -93,12 +96,16 @@ public class BuildingRepositoryImpl implements BuildingRepositoryCustom {
                     Object value = item.get(builder);
 
                     if (value != null) {
-                        if (item.getType().getName().equals("java.lang.String") && !value.toString().equals("")) {
-                            where.append(" AND b." + fieldName.toLowerCase() + " LIKE '%" + value + "%' ");
-                        }
+                        if (item.getType().getName().equals("java.lang.Integer")
+                                || item.getType().getName().equals("java.lang.Long")
+                                || item.getType().getName().equals("java.lang.Float")) {
+                            where.append(" AND b." + fieldName + " = " + value + " ");
+                        } else if (item.getType().getName().equals("java.lang.String")) {
+                            String text = value.toString().trim();
 
-                        if (item.getType().getName().equals("java.lang.Long")) {
-                            where.append(" AND b." + fieldName.toLowerCase() + " = " + value + " ");
+                            if (!text.isEmpty()) {
+                                where.append(" AND b." + fieldName + " LIKE '%" + text + "%' ");
+                            }
                         }
                     }
                 }
@@ -122,21 +129,21 @@ public class BuildingRepositoryImpl implements BuildingRepositoryCustom {
         }
 
         if (rentPriceTo != null) {
-            where.append(" AND b.rentprice <= "+rentPriceTo + " ");
+            where.append(" AND b.rentprice <= " + rentPriceTo + " ");
         }
 
         if (rentAreaFrom != null || rentAreaTo != null) {
             where.append(" AND EXISTS (SELECT * FROM rentarea AS r WHERE b.id = r.buildingid ");
 
             if (rentAreaFrom != null) {
-                where.append(" AND r.value >= " + rentAreaFrom);
+                where.append(" AND r.value >= " + rentAreaFrom + " ");
             }
 
             if (rentAreaTo != null) {
-                where.append(" ANS r.value <= " + rentAreaTo + " ");
+                where.append(" AND r.value <= " + rentAreaTo + " ");
             }
 
-            where.append(") ");
+            where.append(" ) ");
         }
 
         if (staffId != null){

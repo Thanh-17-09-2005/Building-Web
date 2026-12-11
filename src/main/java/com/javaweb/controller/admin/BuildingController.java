@@ -19,6 +19,7 @@ import org.springframework.web.servlet.ModelAndView;
 import com.javaweb.model.dto.BuildingDTO;
 import com.javaweb.model.request.BuildingSearchRequest;
 import com.javaweb.model.response.BuildingSearchResponse;
+import com.javaweb.utils.DisplayTagUtils;
 
 import jakarta.servlet.http.HttpServletRequest;
 
@@ -36,18 +37,19 @@ public class BuildingController {
     private MessageUtils messageUtils;
 
     @GetMapping(value = "/admin/building-list")
-    public ModelAndView buildingList(@ModelAttribute(SystemConstant.MODEL) BuildingSearchRequest buildingSearchRequest, HttpServletRequest request) {
+    public ModelAndView buildingList(@ModelAttribute("buildingSearch") BuildingSearchRequest buildingSearchRequest, HttpServletRequest request) {
         ModelAndView mav = new ModelAndView("admin/building/list");
 
-        mav.addObject("buildingSearch", buildingSearchRequest);
         mav.addObject("staffs", iUserService.getStaffs());
         mav.addObject("districts", DistrictCode.getDistrict());
         mav.addObject("typeCodes", TypeCode.type());
         mav.addObject("buildings", iBuildingService.searchBuilding(buildingSearchRequest));
 
+        DisplayTagUtils.of(request, buildingSearchRequest);
+
         Page<BuildingSearchResponse> buildingSearchResponsePage = iBuildingService.getBuildings(buildingSearchRequest, PageRequest.of(buildingSearchRequest.getPage() - 1, buildingSearchRequest.getMaxPageItems()));
 
-        buildingSearchRequest.setTotalItems(iBuildingService.countTotalItem());
+        buildingSearchRequest.setTotalItems((int) buildingSearchResponsePage.getTotalElements());
         buildingSearchRequest.setListResult(buildingSearchResponsePage.getContent());
 
         initMessageResponse(mav, request);
