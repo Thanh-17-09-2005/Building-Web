@@ -53,7 +53,9 @@
                                         <div class="widget-main">
                                             <p>Chọn chức năng quản lý tài khoản ở menu bên trái để xem và cập nhật tòa nhà.</p>
                                             <a class="btn btn-primary" href="<c:url value='/admin/building-list'/>">
-                                                <i class="ace-icon fa fa-users"></i>
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="menu-icon bi bi-building-fill" viewBox="0 0 16 16">
+                                                    <path d="M3 0a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h3v-3.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 .5.5V16h3a1 1 0 0 0 1-1V1a1 1 0 0 0-1-1H3Zm1 2.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1Zm3 0a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1Zm3.5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5ZM4 5.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1ZM7.5 5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5Zm2.5.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1ZM4.5 8h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5Zm2.5.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1Zm3.5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5Z"/>
+                                                </svg>
                                                 Danh sách tòa nhà
                                             </a>
                                         </div>
@@ -61,8 +63,16 @@
                                         <div class="widget-main">
                                             <p>Chọn chức năng quản lý tài khoản ở menu bên trái để xem và cập nhật tài khoản.</p>
                                             <a class="btn btn-primary" href="<c:url value='/admin/user-list'/>">
-                                                <i class="ace-icon fa fa-users"></i>
+                                                <i class="ace-icon glyphicon glyphicon-lock"></i>
                                                 Danh sách tài khoản
+                                            </a>
+                                        </div>
+
+                                        <div class="widget-main">
+                                            <p>Chọn chức năng quản lý tài khoản ở menu bên trái để xem và cập nhật khách hàng.</p>
+                                            <a class="btn btn-primary" href="<c:url value='/admin/customer-list'/>">
+                                                <i class="ace-icon fa fa-users"></i>
+                                                Danh sách khách hàng
                                             </a>
                                         </div>
                                     </div>
