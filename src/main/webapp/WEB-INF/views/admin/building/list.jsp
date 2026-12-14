@@ -256,7 +256,7 @@
                                             <span class='lbl'></span>
                                         </label>" class="center">
                                     <label class="pos-rel">
-                                        <input type="checkbox" id="checkAll" value="${tableList.id}" name="checkList" class="ace"/>
+                                        <input type="checkbox" value="${tableList.id}" name="checkList" class="ace"/>
                                         <span class="lbl"></span>
                                     </label>
                                 </display:column>
@@ -461,6 +461,7 @@
         function deleteOneBuilding(id) {
             var buildingId = [id];
             deleteBuilding(buildingId);
+            window.location.reload();
         }
 
         // Delete all selected buildings
@@ -477,6 +478,7 @@
             }
 
             deleteBuilding(buildingList);
+            window.location.reload();
         });
 
         // Delete building
@@ -505,6 +507,13 @@
                 });
             }
         }
+
+        // Check all checkbox buildings
+        $('#checkAll').change(function () {
+            var isChecked = $(this).prop('checked');
+
+            $('#tableList tbody input[type="checkbox"]').prop('checked', isChecked);
+        });
     </script>
 
     <script src="<c:url value='/admin/assets/js/bootstrap.min.js'/>"></script>
