@@ -491,13 +491,10 @@
                 $.ajax({
                     type: "DELETE",
                     url: "${buildingAPI}/" + buildingList,
-                    dataType: "json",
-
                     success: function (response) {
                         console.log("Delete building success!");
                         console.log(response);
                     },
-
                     error: function (xhr, status, error) {
                         console.log("Error!");
                         console.log(xhr.responseText);
