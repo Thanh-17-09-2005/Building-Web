@@ -36,8 +36,12 @@ public class BuildingConverter {
         return buildingDTO;
     }
 
-    public BuildingEntity convertToEntity(BuildingDTO buildingDTO) {
-        BuildingEntity buildingEntity = modelMapper.map(buildingDTO, BuildingEntity.class);
+    public BuildingEntity convertToEntity(BuildingDTO buildingDTO, BuildingEntity buildingEntity, Long id) {
+        if (id != null) {
+            modelMapper.map(buildingDTO, buildingEntity);
+        } else {
+            buildingEntity = modelMapper.map(buildingDTO, BuildingEntity.class);
+        }
 
         List<String> typeCodes = buildingDTO.getTypeCode();
 
@@ -46,24 +50,28 @@ public class BuildingConverter {
         }
 
         String rentArea = buildingDTO.getRentArea();
+
         List<RentAreaEntity> rentAreaEntities = new ArrayList<>();
 
         if (rentArea != null && !rentArea.isBlank()) {
+            BuildingEntity finalBuildingEntity = buildingEntity;
+
             rentAreaEntities = Arrays.stream(rentArea.split(","))
-                .map(String::trim)
-                .filter(value -> !value.isEmpty())
-                .map(value -> {
-                    RentAreaEntity rentAreaEntity = new RentAreaEntity();
+                    .map(String::trim)
+                    .filter(value -> !value.isEmpty())
+                    .map(value -> {
+                        RentAreaEntity rentAreaEntity = new RentAreaEntity();
 
-                    rentAreaEntity.setValue(Integer.parseInt(value));
-                    rentAreaEntity.setBuildingEntity(buildingEntity);
+                        rentAreaEntity.setValue(Integer.parseInt(value));
+                        rentAreaEntity.setBuildingEntity(finalBuildingEntity);
 
-                    return rentAreaEntity;
-                })
-                .collect(Collectors.toList());
+                        return rentAreaEntity;
+                    })
+                    .collect(Collectors.toList());
         }
 
-        buildingEntity.setRentAreaEntities(rentAreaEntities);
+        buildingEntity.getRentAreaEntities().clear();
+        buildingEntity.getRentAreaEntities().addAll(rentAreaEntities);
 
         return buildingEntity;
     }

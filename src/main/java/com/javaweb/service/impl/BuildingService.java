@@ -138,19 +138,23 @@ public class BuildingService implements IBuildingService {
     }
 
     @Override
+    @Transactional
     public void addOrUpdateBuilding(BuildingDTO buildingDTO) {
-        BuildingEntity buildingEntity = buildingConverter.convertToEntity(buildingDTO);
-
         Long buildingId = buildingDTO.getId();
 
+        BuildingEntity buildingEntity = null;
+
         if (buildingId != null) {
-            BuildingEntity updateBuilding = buildingRepository.findById(buildingId)
+            buildingEntity = buildingRepository.findById(buildingId)
                     .orElseThrow(() -> new RuntimeException("Building not found"));
 
-            buildingEntity.setImage(updateBuilding.getImage());
+            buildingEntity.setImage(buildingEntity.getImage());
         }
 
+        buildingEntity = buildingConverter.convertToEntity(buildingDTO, buildingEntity, buildingId);
+
         saveThumbnail(buildingDTO, buildingEntity);
+
         buildingRepository.save(buildingEntity);
     }
 
@@ -168,8 +172,8 @@ public class BuildingService implements IBuildingService {
         return buildingRepository.countTotalItem();
     }
 
-    @Transactional
     @Override
+    @Transactional
     public void deleteBuilding(List<Long> ids) {
         buildingRepository.deleteByIdIn(ids);
     }
