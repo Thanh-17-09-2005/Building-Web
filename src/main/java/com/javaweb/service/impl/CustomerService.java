@@ -4,6 +4,7 @@ import com.javaweb.builder.CustomerSearchBuilder;
 import com.javaweb.converter.CustomerConverter;
 import com.javaweb.converter.CustomerSearchBuilderConverter;
 import com.javaweb.entity.CustomerEntity;
+import com.javaweb.model.dto.CustomerDTO;
 import com.javaweb.model.request.CustomerSearchRequest;
 import com.javaweb.model.response.CustomerSearchResponse;
 import com.javaweb.repository.CustomerRepository;
@@ -56,4 +57,14 @@ public class CustomerService implements ICustomerService {
 
         return customerEntities.map(customerConverter::convertToCustomerSearchResponse);
     }
+
+    @Override
+    public CustomerDTO findById(Long id) {
+        CustomerEntity customerEntity = customerRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Customer not found"));
+
+        return customerConverter.convertToDTO(customerEntity);
+    }
+
+
 }

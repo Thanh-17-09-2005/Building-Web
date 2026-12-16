@@ -1,5 +1,7 @@
 package com.javaweb.controller.admin;
 
+import com.javaweb.enums.StatusCode;
+import com.javaweb.enums.TransactionType;
 import com.javaweb.model.dto.CustomerDTO;
 import com.javaweb.model.request.CustomerSearchRequest;
 import com.javaweb.model.response.CustomerSearchResponse;
@@ -51,6 +53,8 @@ public class CustomerController {
     public ModelAndView customerEdit(@ModelAttribute("customerEdit") CustomerDTO customerDTO, HttpServletRequest request) {
         ModelAndView mav = new ModelAndView("admin/customer/edit");
 
+        mav.addObject("statusCode", StatusCode.getStatusCode());
+
         return mav;
     }
 
@@ -58,9 +62,13 @@ public class CustomerController {
     public ModelAndView customerEdit(@PathVariable("id") Long id, HttpServletRequest request) {
         ModelAndView mav = new ModelAndView("admin/customer/edit");
 
-        CustomerDTO customerDTO = new CustomerDTO();
-        customerDTO.setId(1L);
+        CustomerDTO customerDTO = iCustomerService.findById(id);
+
         mav.addObject("customerEdit", customerDTO);
+        mav.addObject("statusCode", StatusCode.getStatusCode());
+        mav.addObject("transactionType", TransactionType.getTransactionType());
+        mav.addObject("CSKHList", iTransactionService.findByCodeAndCustomerId("CSKH", id));
+        mav.addObject("DDXList", iTransactionService.findByCodeAndCustomerId("DDX", id));
 
         return mav;
     }

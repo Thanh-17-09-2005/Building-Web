@@ -79,7 +79,7 @@
                                         <label class="col-sm-3" for=""> Tên khách hàng </label>
                                         <div class="col-sm-9">
                                                 <%--                                <input type="text" name="" id="name" name="name" class="form-control">--%>
-                                            <form:input path="name" cssClass="form-control"/>
+                                            <form:input path="fullName" cssClass="form-control"/>
                                         </div>
                                     </div>
 
@@ -87,7 +87,7 @@
                                         <label class="col-sm-3" for=""> Số điện thoại </label>
                                         <div class="col-sm-9">
                                                 <%--                                <input type="text" name="" id="" class="form-control">--%>
-                                            <form:input path="customerPhone" cssClass="form-control"/>
+                                            <form:input path="phone" cssClass="form-control"/>
                                         </div>
                                     </div>
 
@@ -124,7 +124,7 @@
                                                 <%--                                                                <option value="2"> Quận Bình Thạnh </option>--%>
                                                 <%--                                                            </select>--%>
                                             <form:select path="status" cssClass="form-control">
-                                                <form:option value="" label="-- Chọn tình trạng --"/>
+                                                <form:option value="" label="--- Chọn tình trạng ---"/>
                                                 <form:options items="${statusCode}"/>
                                             </form:select>
                                         </div>
