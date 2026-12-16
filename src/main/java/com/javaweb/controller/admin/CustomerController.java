@@ -2,7 +2,15 @@ package com.javaweb.controller.admin;
 
 import com.javaweb.model.dto.CustomerDTO;
 import com.javaweb.model.request.CustomerSearchRequest;
+import com.javaweb.model.response.CustomerSearchResponse;
+import com.javaweb.service.ICustomerService;
+import com.javaweb.service.ITransactionService;
+import com.javaweb.service.IUserService;
+import com.javaweb.utils.DisplayTagUtils;
 import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
@@ -12,9 +20,29 @@ import org.springframework.web.servlet.ModelAndView;
 @Controller(value = "customerManagementController")
 public class CustomerController {
 
+    @Autowired
+    private IUserService iUserService;
+
+    @Autowired
+    private ICustomerService iCustomerService;
+
+    @Autowired
+    private ITransactionService iTransactionService;
+
     @GetMapping(value = "/admin/customer-list")
     public ModelAndView customerList(@ModelAttribute("customerSearch") CustomerSearchRequest customerSearchRequest, HttpServletRequest request) {
         ModelAndView mav = new ModelAndView("admin/customer/list");
+
+        mav.addObject("staffs", iUserService.getStaffs());
+        mav.addObject("customers", iCustomerService.searchCustomers(customerSearchRequest));
+
+        customerSearchRequest.setMaxPageItems(3);
+        DisplayTagUtils.of(request, customerSearchRequest);
+
+        Page<CustomerSearchResponse> customerSearchResponsePage = iCustomerService.searchCustomers(customerSearchRequest, PageRequest.of(customerSearchRequest.getPage() - 1, customerSearchRequest.getMaxPageItems()));
+
+        customerSearchRequest.setTotalItems((int) customerSearchResponsePage.getTotalElements());
+        customerSearchRequest.setListResult(customerSearchResponsePage.getContent());
 
         return mav;
     }
@@ -29,6 +57,10 @@ public class CustomerController {
     @GetMapping(value = "/admin/customer-edit-{id}")
     public ModelAndView customerEdit(@PathVariable("id") Long id, HttpServletRequest request) {
         ModelAndView mav = new ModelAndView("admin/customer/edit");
+
+        CustomerDTO customerDTO = new CustomerDTO();
+        customerDTO.setId(1L);
+        mav.addObject("customerEdit", customerDTO);
 
         return mav;
     }

@@ -1,8 +1,9 @@
 package com.javaweb.model.request;
 
 import com.javaweb.model.dto.AbstractDTO;
+import com.javaweb.model.response.CustomerSearchResponse;
 
-public class CustomerSearchRequest extends AbstractDTO<CustomerSearchRequest> {
+public class CustomerSearchRequest extends AbstractDTO<CustomerSearchResponse> {
     private String customerName;
     private String phone;
     private String email;

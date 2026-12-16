@@ -103,7 +103,7 @@
                                                             <security:authorize access="hasRole('MANAGER')">
                                                                 <label for="" class="name"> Chọn nhân viên</label>
                                                                 <form:select path="staffId" cssClass="form-control">
-                                                                    <form:option value="" label="-- Chọn nhân viên --"/>
+                                                                    <form:option value="" label="--- Chọn nhân viên ---"/>
                                                                     <form:options items="${staffs}"/>
                                                                 </form:select>
                                                             </security:authorize>
@@ -209,9 +209,9 @@
                                 <label class='pos-rel'>
                                     <input type='checkbox' id='checkAll' name='checkList' class='ace'/>
                                     <span class='lbl'></span>
-                                </label>" class="center">
+                                </label>" class="center" headerClass="center">
                                 <label class="pos-rel">
-                                    <input type="checkbox" id="checkALl" name="checkList" value="${tableList.id}" class="ace"/>
+                                    <input type="checkbox" name="checkList" value="${tableList.id}" class="ace"/>
                                     <span class="lbl"></span>
                                 </label>
                             </display:column>
@@ -453,6 +453,13 @@
                 }
             });
         }
+
+        // Check all checkbox buildings
+        $('#checkAll').change(function () {
+            var isChecked = $(this).prop('checked');
+
+            $('#tableList tbody input[type="checkbox"]').prop('checked', isChecked);
+        });
     </script>
 
     <script src="<c:url value='/admin/assets/js/bootstrap.min.js'/>"></script>

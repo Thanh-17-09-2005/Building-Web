@@ -28,6 +28,9 @@ public class UserEntity extends BaseEntity {
     @ManyToMany(mappedBy = "userEntities",fetch = FetchType.LAZY)
     private List<BuildingEntity> buildingEntityList = new ArrayList<>();
 
+    @ManyToMany(mappedBy = "userEntityList", fetch = FetchType.LAZY)
+    private List<CustomerEntity> customerEntities = new ArrayList<>();
+
     @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(name = "user_role",
             joinColumns = @JoinColumn(name = "user_id", nullable = false),
@@ -92,6 +95,14 @@ public class UserEntity extends BaseEntity {
 
     public void setBuildingEntityList(List<BuildingEntity> buildingEntityList) {
         this.buildingEntityList = buildingEntityList;
+    }
+
+    public List<CustomerEntity> getCustomerEntities() {
+        return customerEntities;
+    }
+
+    public void setCustomerEntities(List<CustomerEntity> customerEntities) {
+        this.customerEntities = customerEntities;
     }
 
     public List<RoleEntity> getRoles() {
