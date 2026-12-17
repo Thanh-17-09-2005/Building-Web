@@ -20,7 +20,7 @@ public class BuildingAPI {
         iBuildingService.addOrUpdateBuilding(buildingDTO);
     }
 
-    @DeleteMapping("{ids}")
+    @DeleteMapping("/{ids}")
     public void deleteBuilding(@PathVariable List<Long> ids) {
         iBuildingService.deleteBuilding(ids);
     }

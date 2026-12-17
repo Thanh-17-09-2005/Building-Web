@@ -4,15 +4,21 @@ import com.javaweb.builder.CustomerSearchBuilder;
 import com.javaweb.converter.CustomerConverter;
 import com.javaweb.converter.CustomerSearchBuilderConverter;
 import com.javaweb.entity.CustomerEntity;
+import com.javaweb.entity.UserEntity;
+import com.javaweb.model.dto.AssignmentCustomerDTO;
 import com.javaweb.model.dto.CustomerDTO;
 import com.javaweb.model.request.CustomerSearchRequest;
 import com.javaweb.model.response.CustomerSearchResponse;
+import com.javaweb.model.response.ResponseDTO;
+import com.javaweb.model.response.StaffResponseDTO;
 import com.javaweb.repository.CustomerRepository;
+import com.javaweb.repository.UserRepository;
 import com.javaweb.service.ICustomerService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -28,6 +34,9 @@ public class CustomerService implements ICustomerService {
 
     @Autowired
     private CustomerSearchBuilderConverter customerSearchBuilderConverter;
+
+    @Autowired
+    private UserRepository userRepository;
 
     @Override
     public List<CustomerSearchResponse> searchCustomers(CustomerSearchRequest customerSearchRequest) {
@@ -64,6 +73,77 @@ public class CustomerService implements ICustomerService {
                 .orElseThrow(() -> new RuntimeException("Customer not found"));
 
         return customerConverter.convertToDTO(customerEntity);
+    }
+
+    @Override
+    @Transactional
+    public void addOrUpdateCustomer(CustomerDTO customerDTO) {
+        Long customerId = customerDTO.getId();
+
+        CustomerEntity customerEntity = null;
+
+        if (customerId != null) {
+            customerEntity = customerRepository.findById(customerId)
+                    .orElseThrow(() -> new RuntimeException("Customer not found"));
+        }
+
+        customerEntity = customerConverter.convertToEntity(customerDTO, customerEntity, customerId);
+
+        customerEntity.setActive(true);
+
+        customerRepository.save(customerEntity);
+    }
+
+    @Override
+    @Transactional
+    public void deleteCustomer(List<Long> ids) {
+        customerRepository.deleteByIdIn(ids);
+    }
+
+
+    @Override
+    public ResponseDTO listStaff(Long customerId) {
+        List<UserEntity> userEntities = userRepository.findByStatusAndRoles_Code(1, "STAFF");
+        CustomerEntity customerEntity = customerRepository.findById(customerId)
+                .orElseThrow(() -> new RuntimeException("Customer not found"));
+
+        List<UserEntity> staffAssignCustomer  = customerEntity.getUserEntityList();
+
+        List<StaffResponseDTO> list = new ArrayList<>();
+
+        for (UserEntity userEntity : userEntities) {
+            StaffResponseDTO staffResponseDTO = new StaffResponseDTO();
+
+            if (staffAssignCustomer.contains(userEntity)) {
+                staffResponseDTO.setChecked("checked");
+            } else {
+                staffResponseDTO.setChecked("");
+            }
+
+            staffResponseDTO.setFullName(userEntity.getFullName());
+            staffResponseDTO.setStaffId(userEntity.getId());
+
+            list.add(staffResponseDTO);
+        }
+
+        ResponseDTO responseDTO = new ResponseDTO();
+
+        responseDTO.setData(list);
+        responseDTO.setMessage("Success");
+
+        return responseDTO;
+    }
+
+    @Override
+    public void updateAssignmentCustomer(AssignmentCustomerDTO assignmentCustomerDTO) {
+        CustomerEntity customerEntity = customerRepository.findById(assignmentCustomerDTO.getCustomerId())
+                .orElseThrow(() -> new RuntimeException("Customer not found"));
+
+        List<UserEntity> userEntities = userRepository.findByIdIn(assignmentCustomerDTO.getStaffId());
+
+        customerEntity.setUserEntityList(userEntities);
+
+        customerRepository.save(customerEntity);
     }
 
 

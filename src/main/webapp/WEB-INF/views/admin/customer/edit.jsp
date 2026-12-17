@@ -154,8 +154,6 @@
                                     </div>
 
                                     <form:hidden path="id" id="customerId"/>
-                                    <form:hidden path="modifiedDate" id="modifiedDate"/>
-                                    <form:hidden path="modifiedBy" id="modifiedBy"/>
                                 </form>
                             </div>
                         </div>
@@ -395,13 +393,12 @@
                 data[it.name] = it.value;
             });
 
-            data['modifiedDate'] = $('#modifiedDate').val();
-            data['modifiedBy'] = $('#modifiedBy').val().toString();
-
             if ($('#customerId').val() !== "") {
                 updateCustomer(data, $('#customerId').val());
+                alert("Cập nhật khách hàng thành công!");
             } else {
                 addCustomer(data);
+                alert("Thêm khách hàng thành công!");
             }
         });
 
@@ -434,11 +431,12 @@
                 data: JSON.stringify(data),
                 contentType: "application/json",
                 success: function (response) {
-                    alert("Add customer successfully!!!");
-                    window.location.href = "/admin/customer-list";
+                    console.log(response);
+                    console.log("Add customer success!");
                 },
                 error: function (response) {
-                    window.location.href = "/admin/customer-list?message=error";
+                    console.log(response);
+                    console.log("Add customer fail!");
                 }
             })
         }
@@ -450,12 +448,12 @@
                 data: JSON.stringify(data),
                 contentType: "application/json",
                 success: function (response) {
-                    alert("Update customer successfully");
-                    window.location.href = "/admin/customer-list";
+                    console.log(response);
+                    console.log("Update customer success!");
                 },
                 error: function (response) {
                     console.log(response);
-                    window.location.href = "/admin/customer-list?message=error";
+                    console.log("Update customer fail!");
                 }
             });
         }

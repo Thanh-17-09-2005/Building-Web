@@ -370,62 +370,71 @@
         $('#btn-deleteCustomer').click(function (e){
             e.preventDefault();
 
-            showAlertBeforeDelete(function (){
-                var ids = $('#tableList').find('tbody input[type = checkbox]:checked').map(function (){
-                    return $(this).val();
-                }).get();
+            var ids = $('#tableList').find('tbody input[type = checkbox]:checked').map(function (){
+                return $(this).val();
+            }).get();
 
-                handleWDeleteCustomer(ids);
-            });
+            if (ids.length === 0) {
+                alert('Vui lòng chọn ít nhất một tòa nhà để xóa.');
+                return;
+            }
+
+            handleWDeleteCustomer(ids);
+            window.location.reload();
         });
 
-        function handleWDeleteCustomer(data){
-            $.ajax({
-                type: "DELETE",
-                url: "/api/customer",
-                data: JSON.stringify(data),
-                contentType: "application/json",
-                success:function (response){
-                   alert("Delete customer successfully");
-                    window.location.href = "/admin/customer-list?message=success";
-                },
-                error:function (response){
-                   window.location.href = "/admin/customer-list?message=error";
-                    console.log(response);
-                }
-            });
+        function handleWDeleteCustomer(data) {
+            let info = data.length === 1
+                ? 'Bạn có chắc chắn muốn xóa tòa nhà đã chọn?'
+                : 'Bạn có chắc chắn muốn xóa các tòa nhà đã chọn?';
+
+            if (confirm(info)) {
+                $.ajax({
+                    type: "DELETE",
+                    url: "/api/customer/" + data,
+                    success: function (response) {
+                        console.log("Delete customer success!");
+                        console.log(response);
+                    },
+                    error: function (xhr, status, error) {
+                        console.log("Error!");
+                        console.log(xhr.responseText);
+                        console.log(status);
+                        console.log(error);
+                    }
+                });
+            }
         }
 
         function deleteCustomer(customerId){
-            showAlertBeforeDelete(function (){
-                handleWDeleteCustomer([customerId]);
-            });
+            handleWDeleteCustomer([customerId]);
+            window.location.reload();
         }
 
-        function displayStaff(customerId){
+        function displayStaff(customerId) {
             $.ajax({
                 type: "GET",
-                url: "/api/customer/"+customerId+"/staffs",
+                url: "/api/customer/" + customerId + "/staffs",
                 dataType: "json",
-                success:function (res){
+                success: function (res) {
                    var row = '';
 
-                   $.each(res.data,function (index,item){
-                       row+='<tr>';
-                       row+='<td class="text-center"><input type="checkbox" value='+ item.staffId + ' id = "checkbox_' + item.staffId + '" class="check-box-element"' + item.checked +'/></td>';
-                       row+='<td class = "text-center">' + item.fullName + '</td>';
-                       row+='</tr>';
+                   $.each(res.data, function (index,item) {
+                       row += '<tr>';
+                       row += '<td class="text-center"><input type="checkbox" value=' + item.staffId + ' id = "checkbox_' + item.staffId + '" class="check-box-element"' + item.checked +'/></td>';
+                       row += '<td class = "text-center">' + item.fullName + '</td>';
+                       row += '</tr>';
                    });
 
-                   $('#staffList').html(row);
+                   $('#staffList tbody').html(row);
                 },
-                error:function (res){
+                error: function (res) {
                    console.log(res);
                 }
             });
         }
 
-        $('#btnAssignmentCustomer').click(function (e){
+        $('#btnAssignmentCustomer').click(function (e) {
            e.preventDefault();
 
            var data = {};
@@ -436,19 +445,26 @@
                return $(this).val();
            }).get();
 
-           handleUpdateAssignCustomer(data);
+           if (data['staffId'].length > 0) {
+               handleUpdateAssignCustomer(data);
+               $('#assignmentCustomerModal').modal('hide');
+               alert("Giao khách hàng thành công!");
+           } else {
+               alert("Vui lòng chọn ít nhất một nhân viên để giao khách hàng.")
+           }
         });
 
-        function handleUpdateAssignCustomer(data){
+        function handleUpdateAssignCustomer(data) {
             $.ajax({
                 type: "POST",
                 url: "/api/customer/assignment",
                 data: JSON.stringify(data),
                 contentType: "application/json",
-                success:function (response){
-                    alert("The process is complete");
+                success:function (response) {
+                    console.info("Giao thành công");
                 },
-                error:function (response){
+                error:function (response) {
+                    console.info("Giao khách hàng không thành công!")
                     window.location.href = "/admin/customer-list?message=assign_error";
                 }
             });
