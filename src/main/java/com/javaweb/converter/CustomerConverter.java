@@ -17,8 +17,14 @@ public class CustomerConverter {
         return modelMapper.map(customerEntity, CustomerDTO.class);
     }
 
-    public CustomerEntity convertToEntity(CustomerDTO customerDTO){
-        return modelMapper.map(customerDTO,CustomerEntity.class);
+    public CustomerEntity convertToEntity(CustomerDTO customerDTO, CustomerEntity customerEntity, Long id){
+        if (id != null) {
+            modelMapper.map(customerDTO, customerEntity);
+        } else {
+            customerEntity = modelMapper.map(customerDTO, CustomerEntity.class);
+        }
+
+        return customerEntity;
     }
 
     public CustomerSearchResponse convertToCustomerSearchResponse(CustomerEntity customerEntity){
