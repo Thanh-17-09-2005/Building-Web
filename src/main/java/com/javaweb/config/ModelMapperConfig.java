@@ -2,8 +2,10 @@ package com.javaweb.config;
 
 import com.javaweb.entity.BuildingEntity;
 import com.javaweb.entity.CustomerEntity;
+import com.javaweb.entity.TransactionEntity;
 import com.javaweb.model.dto.BuildingDTO;
 import com.javaweb.model.dto.CustomerDTO;
+import com.javaweb.model.dto.TransactionDTO;
 import org.modelmapper.ModelMapper;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
@@ -32,6 +34,13 @@ public class ModelMapperConfig {
                     mapper.skip(CustomerEntity::setModifiedBy);
                 });
 
+        modelMapper.typeMap(TransactionDTO.class, TransactionEntity.class)
+                .addMappings(mapper -> {
+                    mapper.skip(TransactionEntity::setCreatedDate);
+                    mapper.skip(TransactionEntity::setCreatedBy);
+                    mapper.skip(TransactionEntity::setModifiedDate);
+                    mapper.skip(TransactionEntity::setModifiedBy);
+                });
 
         return modelMapper;
     }

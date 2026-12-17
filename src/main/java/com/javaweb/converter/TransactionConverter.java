@@ -15,7 +15,13 @@ public class TransactionConverter {
         return modelMapper.map(transactionEntity, TransactionDTO.class);
     }
 
-    public TransactionEntity convertToTransactionEntity(TransactionDTO transactionDTO) {
-        return modelMapper.map(transactionDTO,TransactionEntity.class);
+    public TransactionEntity convertToTransactionEntity(TransactionDTO transactionDTO, TransactionEntity transactionEntity, Long id) {
+        if (id != null) {
+            modelMapper.map(transactionDTO, transactionEntity);
+        } else {
+            transactionEntity = modelMapper.map(transactionDTO, TransactionEntity.class);
+        }
+
+        return transactionEntity;
     }
 }

@@ -2,6 +2,7 @@ package com.javaweb.api.admin;
 
 import com.javaweb.model.dto.AssignmentCustomerDTO;
 import com.javaweb.model.dto.CustomerDTO;
+import com.javaweb.model.dto.TransactionDTO;
 import com.javaweb.model.response.ResponseDTO;
 import com.javaweb.service.ICustomerService;
 import com.javaweb.service.ITransactionService;
@@ -18,7 +19,7 @@ public class CustomerAPI {
     private ICustomerService iCustomerService;
 
     @Autowired
-    private ITransactionService transactionService;
+    private ITransactionService iTransactionService;
 
 
     @PostMapping
@@ -44,5 +45,20 @@ public class CustomerAPI {
     @PostMapping("/assignment")
     public void updateAssignmentCustomer(@RequestBody AssignmentCustomerDTO assignmentCustomerDTO) {
         iCustomerService.updateAssignmentCustomer(assignmentCustomerDTO);
+    }
+
+    @PostMapping("/transaction")
+    public void addTransaction(@RequestBody TransactionDTO transactionDTO) {
+        iTransactionService.addOrUpdateTransaction(transactionDTO);
+    }
+
+    @PutMapping("/transaction")
+    public void updateTransaction(@RequestBody TransactionDTO transactionDTO) {
+        iTransactionService.addOrUpdateTransaction(transactionDTO);
+    }
+
+    @GetMapping("/{transactionId}/details")
+    public ResponseDTO loadTransactionDetail(@PathVariable Long transactionId) {
+        return iTransactionService.loadTransactionDetail(transactionId);
     }
 }

@@ -256,36 +256,42 @@
                     <div class="col-sm-12">
                         <h3 class="header smaller lighter blue">${item.value}</h3>
                         <button class="btn btn-lg btn-primary" onclick="transactionType('${item.key}', ${customerEdit.id})">
-                            <i class="orange ace-icon fa fa-location-arrow bigger-130"></i>Add
+                            <i class="orange ace-icon fa fa-location-arrow bigger-130"></i>
+                            Thêm giao dịch
                         </button>
                     </div>
 
                     <div class="col-xs-12">
                         <table class="table table-striped table-bordered table-nover">
-                            <thead>
+                            <thead style="text-align: center; vertical-align: middle;">
                                 <tr>
-                                    <th>Ngày tạo</th>
+                                    <th style="text-align: center;">Ngày tạo</th>
                                     <th>Người tạo</th>
-                                    <th>Ngày sửa</th>
+                                    <th style="text-align: center;">Ngày sửa</th>
                                     <th>Người sửa</th>
                                     <th>Chi tiết giao dịch</th>
-                                    <th>Thao tác</th>
+                                    <th style="text-align: center;">Thao tác</th>
                                 </tr>
                             </thead>
 
                             <tbody>
                                 <c:forEach var="list" items="${item.key == 'CSKH' ? CSKHList : DDXList}">
                                     <tr>
-                                        <td>${list.createdDate}</td>
+                                        <td style="text-align: center">${list.createdDate}</td>
                                         <td>${list.createdBy}</td>
-                                        <td>${list.modifiedDate}</td>
+                                        <td style="text-align: center;">${list.modifiedDate}</td>
                                         <td>${list.modifiedBy}</td>
                                         <td>${list.note}</td>
-                                        <td>
+                                        <td style="text-align: center; vertical-align: middle;">
                                             <div class="hidden-sm hidden-xs btn-group">
                                                 <button class="btn btn-xs btn-primary" title="Sửa chi tiết giao dịch"
                                                         onclick="showFormUpdate(${list.id}, '${item.key}')">
-                                                    <i class="bi bi-pencil-square bigger-120"></i>
+                                                    <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16"
+                                                        height="16" fill="currentColor" class="bi bi-tools" viewBox="0 0 16 16">
+                                                        <path
+                                                            d="M1 0 0 1l2.2 3.081a1 1 0 0 0 .815.419h.07a1 1 0 0 1 .708.293l2.675 2.675-2.617 2.654A3.003 3.003 0 0 0 0 13a3 3 0 1 0 5.878-.851l2.654-2.617.968.968-.305.914a1 1 0 0 0 .242 1.023l3.27 3.27a.997.997 0 0 0 1.414 0l1.586-1.586a.997.997 0 0 0 0-1.414l-3.27-3.27a1 1 0 0 0-1.023-.242L10.5 9.5l-.96-.96 2.68-2.643A3.005 3.005 0 0 0 16 3q0-.405-.102-.777l-2.14 2.141L12 4l-.364-1.757L13.777.102a3 3 0 0 0-3.675 3.68L7.462 6.46 4.793 3.793a1 1 0 0 1-.293-.707v-.071a1 1 0 0 0-.419-.814zm9.646 10.646a.5.5 0 0 1 .708 0l2.914 2.915a.5.5 0 0 1-.707.707l-2.915-2.914a.5.5 0 0 1 0-.708M3 11l.471.242.529.026.287.445.445.287.026.529L5 13l-.242.471-.026.529-.445.287-.287.445-.529.026L3 15l-.471-.242L2 14.732l-.287-.445L1.268 14l-.026-.529L1 13l.242-.471.026-.529.445-.287.287-.445.529-.026z">
+                                                        </path>
+                                                    </svg>
                                                 </button>
                                             </div>
                                         </td>
@@ -312,13 +318,13 @@
                 </div>
                 <div class="modal-body">
                     <div class="form-group has-success" id="formSerial">
-                        <label for="transactionNote" class="col-xs-12 col-sm-3 control-label no-padding-right">Chi tiết
-                            giao dịch</label>
+                        <label for="transactionNote" class="col-xs-12 col-sm-3 control-label no-padding-right">
+                            Chi tiết giao dịch
+                        </label>
                         <div class="col-xs-12 col-sm-9">
-                        <span class="block input-icon input-icon-right">
-                            <input type="text"  id="transactionNote" class="width-100">
-        <%--                    <form:input  id="transactionDetail" path="note" cssClass="width-100"/>--%>
-                        </span>
+                            <span class="block input-icon input-icon-right">
+                                <input type="text"  id="transactionNote" class="width-100">
+                            </span>
                         </div>
                     </div>
                     <input type="hidden" id="customerId">
@@ -347,22 +353,6 @@
             loadTransactionDetail(id);
         }
 
-        function updateTransaction(data, id) {
-            $.ajax({
-                type:"PUT",
-                url: "/api/customer/transaction",
-                data: JSON.stringify(data),
-                contentType: "application/json",
-                success: function (response) {
-                    alert("Update Transaction Successfully");
-                    window.location.href = "/admin/customer-edit-" + id;
-                },
-                error: function (response) {
-
-                }
-            });
-        }
-
         function loadTransactionDetail(id) {
             $.ajax({
                 url:"/api/customer/" + id + "/details",
@@ -385,23 +375,6 @@
             });
         }
 
-        $('#btnAddCustomer').click(function (e) {
-            var data = {};
-            var formData = $('#customerForm').serializeArray();
-
-            $.each(formData, function (i, it) {
-                data[it.name] = it.value;
-            });
-
-            if ($('#customerId').val() !== "") {
-                updateCustomer(data, $('#customerId').val());
-                alert("Cập nhật khách hàng thành công!");
-            } else {
-                addCustomer(data);
-                alert("Thêm khách hàng thành công!");
-            }
-        });
-
         $('#btnAddOrUpdateTransaction').click(function (e) {
             e.preventDefault();
 
@@ -419,10 +392,60 @@
             if (id !== "") {
                 // data['id'] = $('#id').val();
                 updateTransaction(data, customerId);
+                alert("Cập nhật giao dịch thành công!")
+            } else {
+                addTransaction(data, customerId);
+                alert("Thêm giao dịch thành công!")
             }
-
-            addTransaction(data, customerId);
         })
+
+        function addTransaction(data, customerId) {
+            $.ajax({
+                type: "POST",
+                url: "/api/customer/transaction",
+                data: JSON.stringify(data),
+                // dataType: "json",
+                contentType: "application/json",
+                success: function (response) {
+                    window.location.href = "/admin/customer-edit-" + customerId;
+                },
+                error: function (response){
+                    console.log(response);
+                }
+            });
+        }
+
+        function updateTransaction(data, id) {
+            $.ajax({
+                type:"PUT",
+                url: "/api/customer/transaction",
+                data: JSON.stringify(data),
+                contentType: "application/json",
+                success: function (response) {
+                    window.location.href = "/admin/customer-edit-" + id;
+                },
+                error: function (response) {
+                    console.log(response);
+                }
+            });
+        }
+
+        $('#btnAddCustomer').click(function (e) {
+            var data = {};
+            var formData = $('#customerForm').serializeArray();
+
+            $.each(formData, function (i, it) {
+                data[it.name] = it.value;
+            });
+
+            if ($('#customerId').val() !== "") {
+                updateCustomer(data, $('#customerId').val());
+                alert("Cập nhật khách hàng thành công!");
+            } else {
+                addCustomer(data);
+                alert("Thêm khách hàng thành công!");
+            }
+        });
 
         function addCustomer(data) {
             $.ajax({
@@ -454,28 +477,6 @@
                 error: function (response) {
                     console.log(response);
                     console.log("Update customer fail!");
-                }
-            });
-        }
-
-        // function updateTransaction(data){
-        //
-        // }
-
-        function addTransaction(data, customerId) {
-            $.ajax({
-                type: "POST",
-                url: "/api/customer/transaction",
-                data: JSON.stringify(data),
-                // dataType: "json",
-                contentType: "application/json",
-                success: function (response) {
-                    alert("Add transaction successfully");
-                    window.location.href = "/admin/customer-edit-" + customerId;
-                },
-                error: function (response){
-                    // alert("Error");
-                    console.log(response);
                 }
             });
         }
