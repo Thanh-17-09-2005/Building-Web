@@ -217,14 +217,14 @@
                             </display:column>
 
         <%--                <c:forEach var="item" items="${customers}">--%>
-                            <display:column property="fullName" title="Tên khách hàng"/>
-                            <display:column property="phone" title="Di động"/>
-                            <display:column property="email" title="Email"/>
-                            <display:column property="demand" title="Nhu cầu"/>
-                            <display:column property="createdBy" title="Người thêm"/>
-                            <display:column property="createdDate" title="Ngày thêm"/>
+                            <display:column headerClass="text-center" property="fullName" title="Tên khách hàng"/>
+                            <display:column headerClass="text-center" class="center" property="phone" title="Di động"/>
+                            <display:column headerClass="text-center" property="email" title="Email"/>
+                            <display:column headerClass="text-center" property="demand" title="Nhu cầu"/>
+                            <display:column headerClass="text-center" property="createdBy" title="Người thêm"/>
+                            <display:column headerClass="text-center" class="center" property="createdDate" title="Ngày thêm"/>
 
-                            <display:column  title="Tình trạng" >
+                            <display:column headerClass="text-center" class="center" title="Tình trạng" >
                                 <c:if test="${tableList.status eq 'DANG_XU_LY'}">
                                     <c:out value="Đang xử lý"/>
                                 </c:if>
@@ -238,7 +238,7 @@
                                 </c:if>
                             </display:column>
 
-                            <display:column title="Thao tác">
+                            <display:column headerClass="text-center" class="center" title="Thao tác">
         <%--                    <tbody>--%>
         <%--                    <tr>--%>
         <%--                        <td class="center">--%>

@@ -136,73 +136,36 @@
                                 <div class="row">
                                     <div class="col-xs-12">
                                         <div class="table-responsive">
-                                            <table id="tableList"
-                                                class="table table-fcv-ace table-striped table-bordered table-hover dataTable no-footer"
-                                                style="margin: 3em 0 1.5em;">
-                                                <thead>
-                                                <tr>
-                                                    <th class="center select-cell">
-                                                        <input type="checkbox" id="checkAll" class="check-box-element">
-                                                    </th>
-                                                    <th class="text-left">Tên</th>
-                                                    <th class="text-left">Họ tên</th>
-                                                    <th class="col-actions">Thao tác</th>
-                                                </tr>
-                                                </thead>
-                                                <tbody>
-                                                <c:forEach items="${model.listResult}" var="tableList">
-                                                    <tr>
-                                                        <td class="center select-cell">
-                                                            <input type="checkbox" name="checkList" value="${tableList.id}"
-                                                                id="checkbox_${tableList.id}" class="check-box-element"/>
-                                                        </td>
-                                                        <td>${tableList.userName}</td>
-                                                        <td>${tableList.fullName}</td>
-                                                        <td>
-                                                            <c:if test="${tableList.roleCode != 'MANAGER'}">
-                                                                <a class="btn btn-sm btn-primary btn-edit" data-toggle="tooltip"
-                                                                title="Cập nhật người dùng"
-                                                                href='<c:url value="/admin/user-edit-${tableList.id}"/>'>
-                                                                    <i class="fa fa-pencil-square-o" aria-hidden="true"></i>
-                                                                </a>
-                                                            </c:if>
-                                                            <c:if test="${tableList.roleCode == 'MANAGER'}">
-                                                                <p>Không được thao tác</p>
-                                                            </c:if>
-                                                        </td>
-                                                    </tr>
-                                                </c:forEach>
-                                                </tbody>
-                                            </table>
-                                            <c:if test="${model.totalPages > 1}">
-                                                <c:url var="previousPageUrl" value="/admin/user-list">
-                                                    <c:param name="page" value="${model.page - 1}"/>
-                                                    <c:param name="searchValue" value="${model.searchValue}"/>
-                                                </c:url>
-                                                <c:url var="nextPageUrl" value="/admin/user-list">
-                                                    <c:param name="page" value="${model.page + 1}"/>
-                                                    <c:param name="searchValue" value="${model.searchValue}"/>
-                                                </c:url>
-                                                <nav aria-label="Phân trang danh sách tài khoản">
-                                                    <ul class="pagination">
-                                                        <c:if test="${model.page > 1}">
-                                                            <li><a href="${previousPageUrl}" aria-label="Trang trước">&laquo;</a></li>
-                                                        </c:if>
-                                                        <c:forEach begin="1" end="${model.totalPages}" var="pageNumber">
-                                                            <c:url var="pageUrl" value="/admin/user-list">
-                                                                <c:param name="page" value="${pageNumber}"/>
-                                                                <c:param name="searchValue" value="${model.searchValue}"/>
-                                                            </c:url>
-                                                            <li class="${pageNumber == model.page ? 'active' : ''}">
-                                                                <a href="${pageUrl}">${pageNumber}</a>
-                                                            </li>
-                                                        </c:forEach>
-                                                        <c:if test="${model.page < model.totalPages}">
-                                                            <li><a href="${nextPageUrl}" aria-label="Trang tiếp">&raquo;</a></li>
-                                                        </c:if>
-                                                    </ul>
-                                                </nav>
-                                            </c:if>
+                                            <display:table name="model.listResult" cellspacing="0" cellpadding="0"
+                                                   requestURI="${formUrl}" partialList="true" sort="external"
+                                                   size="${model.totalItems}" defaultsort="2" defaultorder="ascending"
+                                                   id="tableList" pagesize="${model.maxPageItems}"
+                                                   export="false"
+                                                   class="table table-fcv-ace table-striped table-bordered table-hover dataTable no-footer"
+                                                   style="margin: 3em 0 1.5em;">
+                                                <display:column
+                                                    title="<input type='checkbox' id='checkAll' class='check-box-element'/>"
+                                                    class="center" headerClass="center">
+                                                    <input type="checkbox" name="checkList" value="${tableList.id}"
+                                                           id="checkbox_${tableList.id}" class="check-box-element"/>
+                                                </display:column>
+
+                                                <display:column headerClass="text-center" class="center" property="userName" title="Tên người dùng"/>
+                                                <display:column headerClass="text-center" class="center" property="fullName" title="Tên đầy đủ"/>
+
+                                                <display:column headerClass="text-center" title="Thao tác" style="text-align: center;">
+                                                    <security:authorize access="hasRole('MANAGER')">
+                                                        <a class="btn btn-sm btn-primary btn-edit" data-toggle="tooltip"
+                                                           title="Cập nhật người dùng"
+                                                           href='<c:url value="/admin/user-edit-${tableList.id}"/>'>
+                                                            <i class="fa fa-pencil-square-o" aria-hidden="true"></i>
+                                                        </a>
+                                                    </security:authorize>
+                                                    <security:authorize access="!hasRole('MANAGER')">
+                                                        <p>Không đươc thao tác</p>
+                                                    </security:authorize>
+                                                </display:column>
+                                            </display:table>
                                         </div>
                                     </div>
                                 </div>

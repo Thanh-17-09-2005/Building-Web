@@ -261,19 +261,19 @@
                                     </label>
                                 </display:column>
 
-                                <display:column property="name" title="Tên tòa nhà"/>
-                                <display:column property="address" title="Địa chỉ"/>
-                                <display:column class="text-center" property="numberOfBasement" title="Số tầng hầm" />
-                                <display:column class="text-center" property="managerName" title="Tên quản lý" />
-                                <display:column class="text-center" property="managerPhone" title="Điện thoại quản lý" />
-                                <display:column class="text-center" property="floorArea" title="Diện tích sàn" />
-                                <display:column class="text-center" property="emptyArea" title="Diện tích trống"/>
-                                <display:column class="text-center" property="rentArea" title="Diện tích thuê"/>
-                                <display:column class="text-center" property="rentPrice" title="Giá thuê"/>
-                                <display:column class="text-center" property="serviceFee" title="Phí dịch vụ" />
-                                <display:column class="text-center" property="brokerageFee" title="Phí môi giới" />
+                                <display:column headerClass="text-center" property="name" title="Tên tòa nhà"/>
+                                <display:column headerClass="text-center" property="address" title="Địa chỉ"/>
+                                <display:column headerClass="text-center" class="center" property="numberOfBasement" title="Số tầng hầm" />
+                                <display:column headerClass="text-center" property="managerName" title="Tên quản lý" />
+                                <display:column headerClass="text-center" class="center" property="managerPhone" title="Điện thoại quản lý" />
+                                <display:column headerClass="text-center" class="center" property="floorArea" title="Diện tích sàn" />
+                                <display:column headerClass="text-center" class="center" property="emptyArea" title="Diện tích trống"/>
+                                <display:column headerClass="text-center" class="center" property="rentArea" title="Diện tích thuê"/>
+                                <display:column headerClass="text-center" class="center" property="rentPrice" title="Giá thuê"/>
+                                <display:column headerClass="text-center" class="center" property="serviceFee" title="Phí dịch vụ" />
+                                <display:column headerClass="text-center" class="center" property="brokerageFee" title="Phí môi giới" />
 
-                                <display:column title="Thao tác">
+                                <display:column headerClass="text-center" class="center" title="Thao tác">
                                     <div class="hidden-sm hidden-xs btn-group">
                                         <button class="btn btn-xs btn-success" title="Giao toà nhà"
                                                 onclick="assignmentBuilding(${tableList.id})">
