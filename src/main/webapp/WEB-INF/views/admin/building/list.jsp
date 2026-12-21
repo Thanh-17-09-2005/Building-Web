@@ -164,11 +164,13 @@
                                                             <form:input class="form-control" path="managerPhone"/>
                                                         </div>
                                                         <div class="col-xs-2">
-                                                            <label class="name">Nhân viên</label>
-                                                            <form:select class="form-control" path="staffId">
-                                                                <form:option value="">----Chọn nhân viên----</form:option>
-                                                                <form:options items="${staffs}"/>
-                                                            </form:select>
+                                                            <security:authorize access="hasRole('MANAGER')">
+                                                                <label class="name">Nhân viên</label>
+                                                                <form:select class="form-control" path="staffId">
+                                                                    <form:option value="">----Chọn nhân viên----</form:option>
+                                                                    <form:options items="${staffs}"/>
+                                                                </form:select>
+                                                            </security:authorize>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -206,7 +208,7 @@
     
                             <div class="text-right">
                                 <a href="<c:url value='/admin/building-edit'/>">
-                                    <button class="btn btn-success" title="Thêm tòa nhà">
+                                    <button class="btn btn-white btn-success btn-bold" title="Thêm tòa nhà">
                                         <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16"
                                             height="16" fill="currentColor" class="bi bi-building-add" viewBox="0 0 16 16">
                                             <path
@@ -221,21 +223,23 @@
                                         </svg>
                                     </button>
                                 </a>
-                                
-                                <button class="btn btn-danger" title="Xóa tất cả tòa nhà" id="btn-deleteAllBuilding">
-                                    <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16"
-                                        height="16" fill="currentColor" class="bi bi-building-dash" viewBox="0 0 16 16">
-                                        <path
-                                            d="M12.5 16a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M11 12h3a.5.5 0 0 1 0 1h-3a.5.5 0 0 1 0-1">
-                                        </path>
-                                        <path
-                                            d="M2 1a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6.5a.5.5 0 0 1-1 0V1H3v14h3v-2.5a.5.5 0 0 1 .5-.5H8v4H3a1 1 0 0 1-1-1z">
-                                        </path>
-                                        <path
-                                            d="M4.5 2a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm3 0a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm3 0a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm-6 3a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm3 0a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm3 0a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm-6 3a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm3 0a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5z">
-                                        </path>
-                                    </svg>
-                                </button>
+
+                                <security:authorize access="hasRole('MANAGER')">
+                                    <button class="btn btn-white btn-danger btn-bold" title="Xóa tất cả tòa nhà" id="btn-deleteAllBuilding">
+                                        <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16"
+                                            height="16" fill="currentColor" class="bi bi-building-dash" viewBox="0 0 16 16">
+                                            <path
+                                                d="M12.5 16a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M11 12h3a.5.5 0 0 1 0 1h-3a.5.5 0 0 1 0-1">
+                                            </path>
+                                            <path
+                                                d="M2 1a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6.5a.5.5 0 0 1-1 0V1H3v14h3v-2.5a.5.5 0 0 1 .5-.5H8v4H3a1 1 0 0 1-1-1z">
+                                            </path>
+                                            <path
+                                                d="M4.5 2a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm3 0a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm3 0a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm-6 3a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm3 0a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm3 0a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm-6 3a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm3 0a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5z">
+                                            </path>
+                                        </svg>
+                                    </button>
+                                </security:authorize>
                             </div>
                         </div>
                     </div> <!-- /.row -->
@@ -250,16 +254,18 @@
                                            class="table table-striped table-bordered table-hover"
                                            style="margin: 3em 0;">
 
-                                <display:column title="
-                                        <label class='pos-rel'>
-                                            <input type='checkbox' id='checkAll' name='checkList' class='ace'/>
-                                            <span class='lbl'></span>
-                                        </label>" class="center">
-                                    <label class="pos-rel">
-                                        <input type="checkbox" value="${tableList.id}" name="checkList" class="ace"/>
-                                        <span class="lbl"></span>
-                                    </label>
-                                </display:column>
+                                <security:authorize access="hasRole('MANAGER')">
+                                    <display:column title="
+                                            <label class='pos-rel'>
+                                                <input type='checkbox' id='checkAll' name='checkList' class='ace'/>
+                                                <span class='lbl'></span>
+                                            </label>" class="center">
+                                        <label class="pos-rel">
+                                            <input type="checkbox" value="${tableList.id}" name="checkList" class="ace"/>
+                                            <span class="lbl"></span>
+                                        </label>
+                                    </display:column>
+                                </security:authorize>
 
                                 <display:column headerClass="text-center" property="name" title="Tên tòa nhà"/>
                                 <display:column headerClass="text-center" property="address" title="Địa chỉ"/>
@@ -275,19 +281,23 @@
 
                                 <display:column headerClass="text-center" class="center" title="Thao tác">
                                     <div class="hidden-sm hidden-xs btn-group">
-                                        <button class="btn btn-xs btn-success" title="Giao toà nhà"
-                                                onclick="assignmentBuilding(${tableList.id})">
-                                            <i class="ace-icon glyphicon glyphicon-list bigger-120"></i>
-                                        </button>
+                                        <security:authorize access="hasRole('MANAGER')">
+                                            <button class="btn btn-xs btn-success" title="Giao toà nhà"
+                                                    onclick="assignmentBuilding(${tableList.id})">
+                                                <i class="ace-icon glyphicon glyphicon-list bigger-120"></i>
+                                            </button>
+                                        </security:authorize>
 
                                         <a class="btn btn-xs btn-info" title="Sửa tòa nhà"
                                            href="<c:url value="/admin/building-edit-${tableList.id}"/>">
                                             <i class="ace-icon fa fa-pencil bigger-120"></i>
                                         </a>
 
-                                        <button class="btn btn-xs btn-danger" onclick="deleteOneBuilding(${tableList.id})" title="Xóa tòa nhà">
-                                            <i class="ace-icon fa fa-trash-o bigger-120"></i>
-                                        </button>
+                                        <security:authorize access="hasRole('MANAGER')">
+                                            <button class="btn btn-xs btn-danger" onclick="deleteOneBuilding(${tableList.id})" title="Xóa tòa nhà">
+                                                <i class="ace-icon fa fa-trash-o bigger-120"></i>
+                                            </button>
+                                        </security:authorize>
                                     </div>
 
                                     <div class="hidden-md hidden-lg">

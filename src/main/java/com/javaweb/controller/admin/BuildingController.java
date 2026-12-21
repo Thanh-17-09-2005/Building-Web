@@ -3,6 +3,7 @@ package com.javaweb.controller.admin;
 import com.javaweb.constant.SystemConstant;
 import com.javaweb.enums.DistrictCode;
 import com.javaweb.enums.TypeCode;
+import com.javaweb.security.utils.SecurityUtils;
 import com.javaweb.service.IBuildingService;
 import com.javaweb.service.IUserService;
 import com.javaweb.utils.MessageUtils;
@@ -43,7 +44,11 @@ public class BuildingController {
         mav.addObject("staffs", iUserService.getStaffs());
         mav.addObject("districts", DistrictCode.getDistrict());
         mav.addObject("typeCodes", TypeCode.type());
-        mav.addObject("buildings", iBuildingService.searchBuilding(buildingSearchRequest));
+
+        if (SecurityUtils.getAuthorities().contains("ROLE_STAFF")) {
+            Long staffId = SecurityUtils.getPrincipal().getId();
+            buildingSearchRequest.setStaffId(staffId);
+        }
 
         DisplayTagUtils.of(request, buildingSearchRequest);
 

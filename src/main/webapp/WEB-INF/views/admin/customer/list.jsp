@@ -145,11 +145,11 @@
                                         </form:form>
                                     </div>
 
-                                    <div class="pull-right">
+                                    <div class="pull-right" style="margin: 0.5rem 0;">
                                         <a href="<c:url value="/admin/customer-edit"/>">
-                                            <button class="btn btn-success" title="Thêm khách hàng" style="padding: 5px 10px;">
+                                            <button class="btn btn-white btn-success btn-bold" title="Thêm khách hàng">
                                                 <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16"
-                                                     height="16" fill="currentColor" class="bi bi-person-add" viewBox="0 0 16 16" style="width: 21px; height: 21px;">
+                                                     height="16" fill="currentColor" class="bi bi-person-add" viewBox="0 0 16 16">
                                                     <path
                                                         d="M12.5 16a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7m.5-5v1h1a.5.5 0 0 1 0 1h-1v1a.5.5 0 0 1-1 0v-1h-1a.5.5 0 0 1 0-1h1v-1a.5.5 0 0 1 1 0m-2-6a3 3 0 1 1-6 0 3 3 0 0 1 6 0M8 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4">
                                                     </path>
@@ -160,17 +160,19 @@
                                             </button>
                                         </a>
 
-                                        <button class="btn btn-danger" title="Xóa tất cả khách hàng" id="btn-deleteCustomer" style="padding: 5px 10px;">
-                                            <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16"
-                                                 height="16" fill="currentColor" class="bi bi-person-dash" viewBox="0 0 16 16" style="width: 21px; height: 21px;">
-                                                <path
-                                                    d="M12.5 16a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M11 12h3a.5.5 0 0 1 0 1h-3a.5.5 0 0 1 0-1m0-7a3 3 0 1 1-6 0 3 3 0 0 1 6 0M8 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4">
-                                                </path>
-                                                <path
-                                                    d="M8.256 14a4.5 4.5 0 0 1-.229-1.004H3c.001-.246.154-.986.832-1.664C4.484 10.68 5.711 10 8 10q.39 0 .74.025c.226-.341.496-.65.804-.918Q8.844 9.002 8 9c-5 0-6 3-6 4s1 1 1 1z">
-                                                </path>
-                                            </svg>
-                                        </button>
+                                        <security:authorize access="hasRole('MANAGER')">
+                                            <button class="btn btn-white btn-danger btn-bold" title="Xóa tất cả khách hàng" id="btn-deleteCustomer">
+                                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16"
+                                                     height="16" fill="currentColor" class="bi bi-person-dash" viewBox="0 0 16 16">
+                                                    <path
+                                                        d="M12.5 16a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M11 12h3a.5.5 0 0 1 0 1h-3a.5.5 0 0 1 0-1m0-7a3 3 0 1 1-6 0 3 3 0 0 1 6 0M8 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4">
+                                                    </path>
+                                                    <path
+                                                        d="M8.256 14a4.5 4.5 0 0 1-.229-1.004H3c.001-.246.154-.986.832-1.664C4.484 10.68 5.711 10 8 10q.39 0 .74.025c.226-.341.496-.65.804-.918Q8.844 9.002 8 9c-5 0-6 3-6 4s1 1 1 1z">
+                                                    </path>
+                                                </svg>
+                                            </button>
+                                        </security:authorize>
                                     </div>
                                 </div>
                             </div>
@@ -205,16 +207,18 @@
         <%--                        <th>Thao tác</th>--%>
         <%--                    </tr>--%>
         <%--                    </thead>--%>
-                            <display:column title="
-                                <label class='pos-rel'>
-                                    <input type='checkbox' id='checkAll' name='checkList' class='ace'/>
-                                    <span class='lbl'></span>
-                                </label>" class="center" headerClass="center">
-                                <label class="pos-rel">
-                                    <input type="checkbox" name="checkList" value="${tableList.id}" class="ace"/>
-                                    <span class="lbl"></span>
-                                </label>
-                            </display:column>
+                            <security:authorize access="hasRole('MANAGER')">
+                                <display:column title="
+                                    <label class='pos-rel'>
+                                        <input type='checkbox' id='checkAll' name='checkList' class='ace'/>
+                                        <span class='lbl'></span>
+                                    </label>" class="center" headerClass="center">
+                                    <label class="pos-rel">
+                                        <input type="checkbox" name="checkList" value="${tableList.id}" class="ace"/>
+                                        <span class="lbl"></span>
+                                    </label>
+                                </display:column>
+                            </security:authorize>
 
         <%--                <c:forEach var="item" items="${customers}">--%>
                             <display:column headerClass="text-center" property="fullName" title="Tên khách hàng"/>

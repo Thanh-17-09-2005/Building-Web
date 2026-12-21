@@ -5,6 +5,7 @@ import com.javaweb.enums.TransactionType;
 import com.javaweb.model.dto.CustomerDTO;
 import com.javaweb.model.request.CustomerSearchRequest;
 import com.javaweb.model.response.CustomerSearchResponse;
+import com.javaweb.security.utils.SecurityUtils;
 import com.javaweb.service.ICustomerService;
 import com.javaweb.service.ITransactionService;
 import com.javaweb.service.IUserService;
@@ -40,6 +41,11 @@ public class CustomerController {
 
         customerSearchRequest.setMaxPageItems(3);
         DisplayTagUtils.of(request, customerSearchRequest);
+
+        if (SecurityUtils.getAuthorities().contains("ROLE_STAFF")) {
+            Long customerId = SecurityUtils.getPrincipal().getId();
+            customerSearchRequest.setStaffId(customerId);
+        }
 
         Page<CustomerSearchResponse> customerSearchResponsePage = iCustomerService.searchCustomers(customerSearchRequest, PageRequest.of(customerSearchRequest.getPage() - 1, customerSearchRequest.getMaxPageItems()));
 

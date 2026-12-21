@@ -52,7 +52,7 @@
                         </ul>
                         <!-- /.breadcrumb -->
                     </div>
-                    <div class="page-content">
+                    <div class="page-content" style="font-family: Arial, Helvetica, sans-serif;">
                         <div class="row">
                             <div class="col-xs-12">
                                 <c:if test="${messageResponse!=null}">
@@ -111,23 +111,25 @@
                                             <div class="pull-right tableTools-container">
                                                 <div class="dt-buttons btn-overlap btn-group">
                                                     <a flag="info"
-                                                    class="dt-button buttons-colvis btn btn-white btn-primary btn-bold"
-                                                    data-toggle="tooltip"
-                                                        <%--title='<spring:message code="label.user.add"/>'--%>
-                                                    title="Thêm người dùng"
-                                                    href='<c:url value="/admin/user-edit"/>'>
-                                                                    <span>
-                                                                        <i class="fa fa-plus-circle bigger-110 purple"></i>
-                                                                    </span>
+                                                        class="dt-button buttons-colvis btn btn-white btn-primary btn-bold"
+                                                        data-toggle="tooltip"
+                                                            <%--title='<spring:message code="label.user.add"/>'--%>
+                                                        title="Thêm người dùng"
+                                                        href='<c:url value="/admin/user-edit"/>'>
+                                                                        <span>
+                                                                            <i class="fa fa-plus-circle bigger-110 purple"></i>
+                                                                        </span>
                                                     </a>
-                                                    <button id="btnDelete" type="button" disabled
-                                                            class="dt-button buttons-html5 btn btn-white btn-primary btn-bold"
-                                                            data-toggle="tooltip"
-                                                            title="Xóa bài viết" onclick="warningBeforeDelete()">
-                                                                    <span>
-                                                                        <i class="fa fa-trash-o bigger-110 pink"></i>
-                                                                    </span>
-                                                    </button>
+                                                    <security:authorize access="hasRole('MANAGER')">
+                                                        <button id="btnDelete" type="button"
+                                                                class="dt-button buttons-html5 btn btn-white btn-primary btn-bold"
+                                                                data-toggle="tooltip"
+                                                                title="Xóa nhân viên" onclick="warningBeforeDelete()">
+                                                                        <span>
+                                                                            <i class="fa fa-trash-o bigger-110 pink"></i>
+                                                                        </span>
+                                                        </button>
+                                                    </security:authorize>
                                                 </div>
                                             </div>
                                         </div>
@@ -143,12 +145,14 @@
                                                    export="false"
                                                    class="table table-fcv-ace table-striped table-bordered table-hover dataTable no-footer"
                                                    style="margin: 3em 0 1.5em;">
-                                                <display:column
-                                                    title="<input type='checkbox' id='checkAll' class='check-box-element'/>"
-                                                    class="center" headerClass="center">
-                                                    <input type="checkbox" name="checkList" value="${tableList.id}"
-                                                           id="checkbox_${tableList.id}" class="check-box-element"/>
-                                                </display:column>
+                                                <security:authorize access="hasRole('MANAGER')">
+                                                    <display:column
+                                                        title="<input type='checkbox' id='checkAll' class='check-box-element'/>"
+                                                        class="center" headerClass="center">
+                                                        <input type="checkbox" name="checkList" value="${tableList.id}"
+                                                               id="checkbox_${tableList.id}" class="check-box-element"/>
+                                                    </display:column>
+                                                </security:authorize>
 
                                                 <display:column headerClass="text-center" class="center" property="userName" title="Tên người dùng"/>
                                                 <display:column headerClass="text-center" class="center" property="fullName" title="Tên đầy đủ"/>

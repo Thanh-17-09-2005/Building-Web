@@ -7,7 +7,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Chỉnh sửa người dùng</title>
+    <title>Thông tin người dùng</title>
     <link rel="stylesheet" href="<c:url value='/admin/assets/css/bootstrap.min.css'/>">
     <link rel="stylesheet" href="<c:url value='/admin/font-awesome/4.5.0/css/font-awesome.min.css'/>">
     <link rel="stylesheet" href="<c:url value='/admin/assets/css/ace.min.css'/>">
@@ -28,7 +28,12 @@
                         <i class="ace-icon fa fa-home home-icon"></i>
                         <a href="<c:url value='/admin/home'/>">Trang chủ</a>
                     </li>
-                    <li class="active">Chỉnh sửa người dùng</li>
+                    <c:if test="${not empty model.id}">
+                        <li class="active">Chỉnh sửa người dùng</li>
+                    </c:if>
+                    <c:if test="${empty model.id}">
+                        <li class="active">Thêm người dùng</li>
+                    </c:if>
                 </ul>
             </div>
             <div class="page-content">
@@ -45,7 +50,14 @@
 
                         <div class="widget-box">
                             <div class="widget-header">
-                                <h4 class="widget-title">Chỉnh sửa người dùng</h4>
+                                <c:choose>
+                                    <c:when test="${not empty model.id}">
+                                        <h4 class="widget-title">Chỉnh sửa người dùng</h4>
+                                    </c:when>
+                                    <c:otherwise>
+                                        <h4 class="widget-title">Thêm người dùng</h4>
+                                    </c:otherwise>
+                                </c:choose>
                             </div>
                             <div class="widget-body">
                                 <div class="widget-main">
@@ -91,10 +103,14 @@
                                                                value="Cập nhật người dùng" id="btnAddOrUpdateUsers"/>
                                                         <input type="button" class="btn btn-warning"
                                                                value="Reset mật khẩu" id="btnResetPassword"/>
+                                                        <input type="button" class="btn btn-warning"
+                                                               value="Hủy thao tác" id="cancelBtn"/>
                                                     </c:if>
                                                     <c:if test="${empty model.id}">
                                                         <input type="button" class="btn btn-warning"
                                                                value="Thêm mới người dùng" id="btnAddOrUpdateUsers"/>
+                                                        <input type="button" class="btn btn-warning"
+                                                               value="Hủy thao tác" id="cancelBtn"/>
                                                     </c:if>
                                                     <img src="${loadingImage}" alt="Đang xử lý"
                                                          style="display: none; height: 100px" id="loading_image">
@@ -203,6 +219,12 @@
             }
         });
     }
+
+    $('#cancelBtn').click(function (e) {
+            e.preventDefault();
+
+            window.location.href = "/admin/user-list";
+        })
 </script>
 </body>
 </html>

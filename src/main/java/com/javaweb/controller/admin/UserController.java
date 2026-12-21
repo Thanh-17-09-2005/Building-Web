@@ -5,7 +5,7 @@ import com.javaweb.model.dto.UserDTO;
 import com.javaweb.security.utils.SecurityUtils;
 import com.javaweb.service.IUserService;
 import com.javaweb.service.impl.RoleService;
-//import com.javaweb.utils.DisplayTagUtils; // ===================
+import com.javaweb.utils.DisplayTagUtils;
 import com.javaweb.utils.MessageUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -33,7 +33,7 @@ public class UserController {
 	@RequestMapping(value = "/admin/user-list", method = RequestMethod.GET)
 	public ModelAndView getNews(@ModelAttribute(SystemConstant.MODEL) UserDTO model, HttpServletRequest request) {
 		ModelAndView mav = new ModelAndView("admin/user/list");
-		//DisplayTagUtils.of(request, model); // ================
+		DisplayTagUtils.of(request, model);
 		List<UserDTO> news = userService.getUsers(model.getSearchValue(), PageRequest.of(model.getPage() - 1, model.getMaxPageItems()));
 		model.setListResult(news);
 		model.setTotalItems(userService.countTotalItems());
