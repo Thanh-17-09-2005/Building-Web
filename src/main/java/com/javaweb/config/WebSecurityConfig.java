@@ -68,6 +68,10 @@ public class WebSecurityConfig {
                     "/web/**",
                     "/resource/**",
                     "/trang-chu",
+                    "/gioi-thieu",
+                    "/san-pham",
+                    "/tin-tuc",
+                    "/lien-he",
                     "/api/**"
                 ).permitAll()
 
