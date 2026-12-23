@@ -97,7 +97,13 @@ public class CustomerService implements ICustomerService {
     @Override
     @Transactional
     public void deleteCustomer(List<Long> ids) {
-        customerRepository.deleteByIdIn(ids);
+        for (Long item : ids) {
+            CustomerEntity customerEntity = customerRepository.findById(item)
+                    .orElseThrow(() -> new RuntimeException("Customer not found"));
+
+            customerEntity.setActive(false);
+            customerRepository.save(customerEntity);
+        }
     }
 
 

@@ -40,12 +40,13 @@ public class CustomerRepositoryImpl implements CustomerRepositoryCustom {
 
     @Override
     public int countTotalItems() {
-        StringBuilder sql = new StringBuilder("SELECT * FROM customer");
+        StringBuilder sql = new StringBuilder("SELECT * FROM customer WHERE is_active = 1");
 
         Query query = entityManager.createNativeQuery(sql.toString(), CustomerEntity.class);
 
         return query.getResultList().size();
     }
+
     @Override
     public Page<CustomerEntity> searchCustomers(CustomerSearchBuilder customerSearchBuilder, Pageable pageable) {
         StringBuilder sql = new StringBuilder("SELECT c.* FROM customer AS c ");
