@@ -54,8 +54,8 @@
                         <h1>
                             Quản lý khách hàng
                             <small>
-                                <%--                        <i class="ace-icon fa fa-angle-double-right"></i>--%>
-                                <%--                        overview &amp; stats--%>
+                                <i class="ace-icon fa fa-angle-double-right"></i>
+                                overview &amp; stats
                             </small>
                         </h1>
                     </div><!-- /.page-header -->
@@ -81,17 +81,14 @@
                                                     <div class="col-xs-12">
                                                         <div class="col-sm-4">
                                                             <label class="name">Tên khách hàng</label>
-                                                                <%--                                                <input type="text" id="name" class="form-control" name="" >--%>
                                                             <form:input path="customerName" cssClass="form-control"/>
                                                         </div>
                                                         <div class="col-sm-4">
                                                             <label for="form-field-8">Di động</label>
-                                                                <%--                                                <input type="number" class="form-control" name="" id="">--%>
                                                             <form:input path="phone" cssClass="form-control"/>
                                                         </div>
                                                         <div class="col-sm-4">
                                                             <label for="form-field-9" class="name"> Email </label>
-                                                                <%--                                                <input type="number" name="" id="" class="form-control">--%>
                                                             <form:input path="email" cssClass="form-control"/>
                                                         </div>
                                                     </div>
@@ -101,26 +98,13 @@
                                                     <div class="col-xs-12">
                                                         <div class="col-sm-4">
                                                             <security:authorize access="hasRole('MANAGER')">
-                                                                <label for="" class="name"> Chọn nhân viên</label>
+                                                                <label for="" class="name">Chọn nhân viên</label>
                                                                 <form:select path="staffId" cssClass="form-control">
                                                                     <form:option value="" label="--- Chọn nhân viên ---"/>
                                                                     <form:options items="${staffs}"/>
                                                                 </form:select>
                                                             </security:authorize>
-            <%--                                                <select name="" id="" class="form-control">--%>
-            <%--                                                    <option value=""> -- Chọn Nhân Viên --</option>--%>
-            <%--                                                    <option value=""> Trọng</option>--%>
-            <%--                                                    <option value=""> Bình</option>--%>
-            <%--                                                    <option value=""> Kha</option>--%>
-            <%--                                                    <option value=""> Mạnh</option>--%>
-            <%--                                                </select>--%>
-                                                                <%--                                            </div>--%>
                                                         </div>
-            <%--                                        </div>--%>
-
-            <%--                                            <div class="form-group">--%>
-                                                                <%--                                        </div>--%>
-            <%--                                            </div>--%>
                                                     </div>
                                                 </div>
 
@@ -134,13 +118,6 @@
                                                         </div>
                                                     </div>
                                                 </div>
-
-                                                <!-- <div class="pull-right">
-                                                            <button>
-                                                                <i class="bi bi-building-add"></i>
-                                                            </button>
-                                                        </div> -->
-
                                             </div>
                                         </form:form>
                                     </div>
@@ -189,24 +166,6 @@
                                        id="tableList"
                                        cellspacing="0" cellpadding="0" partialList="true" export="false" sort="external" class="table table-striped table-bordered table-hover"
                                        style="font-family: Arial, Helvetica, sans-serif;">
-        <%--                    <thead>--%>
-        <%--                    <tr>--%>
-        <%--                        <th class="center">--%>
-        <%--                            <label class="pos-rel">--%>
-        <%--                                <input type="checkbox" class="ace"/>--%>
-        <%--                                <span class="lbl"></span>--%>
-        <%--                            </label>--%>
-        <%--                        </th>--%>
-        <%--                        <th> Tên khách hàng</th>--%>
-        <%--                        <th> Di động</th>--%>
-        <%--                        <th> Email</th>--%>
-        <%--                        <th> Nhu cầu</th>--%>
-        <%--                        <th> Người thêm</th>--%>
-        <%--                        <th> Ngày thêm</th>--%>
-        <%--                        <th> Tình trạng</th>--%>
-        <%--                        <th>Thao tác</th>--%>
-        <%--                    </tr>--%>
-        <%--                    </thead>--%>
                             <security:authorize access="hasRole('MANAGER')">
                                 <display:column title="
                                     <label class='pos-rel'>
@@ -220,7 +179,6 @@
                                 </display:column>
                             </security:authorize>
 
-        <%--                <c:forEach var="item" items="${customers}">--%>
                             <display:column headerClass="text-center" property="fullName" title="Tên khách hàng"/>
                             <display:column headerClass="text-center" class="center" property="phone" title="Di động"/>
                             <display:column headerClass="text-center" property="email" title="Email"/>
@@ -243,23 +201,6 @@
                             </display:column>
 
                             <display:column headerClass="text-center" class="center" title="Thao tác">
-        <%--                    <tbody>--%>
-        <%--                    <tr>--%>
-        <%--                        <td class="center">--%>
-        <%--                            <label class="pos-rel">--%>
-        <%--                                <input type="checkbox" value="${item.id}" class="ace"/>--%>
-        <%--                                <span class="lbl"></span>--%>
-        <%--                            </label>--%>
-        <%--                        </td>--%>
-        <%--                        <td>${item.fullName}</td>--%>
-        <%--                        <td>${item.phone}</td>--%>
-        <%--                        <td>${item.email}</td>--%>
-        <%--                        <td>${item.demand}</td>--%>
-        <%--                        <td>${item.createdBy}</td>--%>
-        <%--                        <td>${item.createdDate}</td>--%>
-        <%--                        <td>${item.note}</td>--%>
-
-        <%--                        <td>--%>
                                 <security:authorize access="hasRole('MANAGER')">
                                     <div class="hidden-sm hidden-xs btn-group" onclick="">
                                         <button class="btn btn-xs btn-success" title="Giao khách hàng" onclick="assignmentCustomer(${tableList.id})">
@@ -384,7 +325,6 @@
             }
 
             handleWDeleteCustomer(ids);
-            window.location.reload();
         });
 
         function handleWDeleteCustomer(data) {
@@ -397,10 +337,12 @@
                     type: "DELETE",
                     url: "/api/customer/" + data,
                     success: function (response) {
-                        console.log("Delete customer success!");
+                        alert("Xóa khách hàng thành công!");
                         console.log(response);
+                        window.location.reload();
                     },
                     error: function (xhr, status, error) {
+                        alert("Xóa khách hàng thất bại!");
                         console.log("Error!");
                         console.log(xhr.responseText);
                         console.log(status);
@@ -412,7 +354,6 @@
 
         function deleteCustomer(customerId){
             handleWDeleteCustomer([customerId]);
-            window.location.reload();
         }
 
         function displayStaff(customerId) {

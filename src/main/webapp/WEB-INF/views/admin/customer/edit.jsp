@@ -78,7 +78,6 @@
                                     <div class="form-group row">
                                         <label class="col-sm-3" for=""> Tên khách hàng </label>
                                         <div class="col-sm-9">
-                                                <%--                                <input type="text" name="" id="name" name="name" class="form-control">--%>
                                             <form:input path="fullName" cssClass="form-control"/>
                                         </div>
                                     </div>
@@ -86,7 +85,6 @@
                                     <div class="form-group row">
                                         <label class="col-sm-3" for=""> Số điện thoại </label>
                                         <div class="col-sm-9">
-                                                <%--                                <input type="text" name="" id="" class="form-control">--%>
                                             <form:input path="phone" cssClass="form-control"/>
                                         </div>
                                     </div>
@@ -94,7 +92,6 @@
                                     <div class="form-group row">
                                         <label class="col-sm-3" for=""> Email </label>
                                         <div class="col-sm-9">
-                                                <%--                                <input type="text" name="" id="" class="form-control">--%>
                                             <form:input path="email" cssClass="form-control"/>
                                         </div>
                                     </div>
@@ -102,7 +99,6 @@
                                     <div class="form-group row">
                                         <label class="col-sm-3" for=""> Tên công ty </label>
                                         <div class="col-sm-9">
-                                                <%--                                <input type="text" name="" id="" class="form-control">--%>
                                             <form:input path="companyName" cssClass="form-control"/>
                                         </div>
                                     </div>
@@ -110,7 +106,6 @@
                                     <div class="form-group row">
                                         <label class="col-sm-3" for=""> Nhu cầu </label>
                                         <div class="col-sm-9">
-                                                <%--                                <input type="number" name="numberOfBasement" id="numberOfBasement" class="form-control">--%>
                                             <form:input path="demand" cssClass="form-control"/>
                                         </div>
                                     </div>
@@ -118,11 +113,6 @@
                                     <div class="form-group row">
                                         <label for="" class="col-sm-3"> Ghi chú </label>
                                         <div class="col-sm-3">
-                                                <%--                                                            <select name="district" id="district" class="form-control">--%>
-                                                <%--                                                                <option value="">--Chọn Quận--</option>--%>
-                                                <%--                                                                <option value="1"> Quận 1 </option>--%>
-                                                <%--                                                                <option value="2"> Quận Bình Thạnh </option>--%>
-                                                <%--                                                            </select>--%>
                                             <form:select path="status" cssClass="form-control">
                                                 <form:option value="" label="--- Chọn tình trạng ---"/>
                                                 <form:options items="${statusCode}"/>
@@ -161,95 +151,6 @@
                     <!-- Danh sách tòa nhà -->
                 </div><!-- /.page-content -->
             </div> <!-- main-content-inner -->
-
-<%--            <c:forEach var="item" items="${transactionType}">--%>
-<%--                <div class="col-xs-12">--%>
-<%--                    <div class="col-sm-12">--%>
-<%--                        <h3 class="header smaller lighter blue">${item.value}</h3>--%>
-<%--                        <button class="btn btn-lg btn-primary" onclick="transactionType('${item.key}',${customerEdit.id})">--%>
-<%--                            <i class="orange ace-icon fa fa-location-arrow bigger-130">--%>
-<%--                            </i>Add--%>
-<%--                        </button>--%>
-<%--                    </div>--%>
-<%--                    <div class="col-xs-12">--%>
-<%--                        <table class="table table striped table-bordered table-nover">--%>
-<%--                            <thead>--%>
-<%--                            <tr>--%>
-<%--                                <th>Ngày tạo</th>--%>
-<%--                                <th>Người tạo</th>--%>
-<%--                                <th>Ngày sửa</th>--%>
-<%--                                <th>Người sửa</th>--%>
-<%--                                <th>Chi tiết giao dịch</th>--%>
-<%--                                <th>Thao tác</th>--%>
-<%--                            </tr>--%>
-<%--                            </thead>--%>
-<%--        --%>
-<%--                    <c:if test="${item.key=='CSKH'}">--%>
-<%--                        <c:forEach var="list" items="${CSKHList}">--%>
-<%--                            <tbody>--%>
-<%--                            <tr>--%>
-<%--                                <td>${list.createdDate}</td>--%>
-<%--                                <td>${list.createdBy}</td>--%>
-<%--                                <td>${list.modifiedDate.toString()}</td>--%>
-<%--                                <td>${list.modifiedBy}</td>--%>
-<%--                                <td>${list.detail}</td>--%>
-<%--                                <td>--%>
-<%--                                    <div class="hidden-sm hidden-xs btn-group">--%>
-<%--                                        <button class="btn btn-xs btn-primary" title="Sửa chi tiết giao dịch"--%>
-<%--                                                onclick="showFormUpdate(${list.id},'${item.key}')">--%>
-<%--        &lt;%&ndash;                                    <i class="ace-icon fa fa-trash-o bigger-120"></i>&ndash;%&gt;--%>
-<%--                                                <i class="bi bi-pencil-square bigger-120"></i>--%>
-<%--                                        </button>--%>
-<%--                                    </div>--%>
-<%--                                </td>--%>
-<%--                            </tr>--%>
-<%--                            </tbody>--%>
-<%--                        </c:forEach>--%>
-<%--                    </c:if>--%>
-<%--                        </table>--%>
-<%--                    </div>--%>
-<%--        --%>
-<%--                    <c:if test="${item.key=='DDX'}">--%>
-<%--                        <c:forEach var="list" items="${DDXList}">--%>
-<%--                    <div class="col-xs-12">--%>
-<%--                            <table class="table table striped table-bordered table-nover">--%>
-<%--                                <thead>--%>
-<%--                                <tr>--%>
-<%--                                    <th>Ngày tạo</th>--%>
-<%--                                    <th>Người tạo</th>--%>
-<%--                                    <th>Ngày sửa</th>--%>
-<%--                                    <th>Người sửa</th>--%>
-<%--                                    <th>Chi tiết giao dịch</th>--%>
-<%--                                    <th>Thao tác</th>--%>
-<%--                                </tr>--%>
-<%--                                </thead>--%>
-<%--        --%>
-<%--        &lt;%&ndash;                        <c:if test="${item.key=='DDX'}">&ndash;%&gt;--%>
-<%--        &lt;%&ndash;                        <c:forEach var="list" items="${DDXList}">&ndash;%&gt;--%>
-<%--                                <tbody>--%>
-<%--                                <tr>--%>
-<%--                                    <td>${list.createdDate.toString()}</td>--%>
-<%--                                    <td>${list.createdBy}</td>--%>
-<%--                                    <td>${list.detail}</td>--%>
-<%--                                    <td>${list.modifiedDate.toString()}</td>--%>
-<%--                                    <td>${list.modifiedBy}</td>--%>
-<%--                                    <td>--%>
-<%--                                        <div class="hidden-sm hidden-xs btn-group">--%>
-<%--                                            <button class="btn btn-xs btn-primary" title="Sửa chi tiết giao dịch"--%>
-<%--                                                    onclick="showFormUpdate(${list.id},'${item.key}')">--%>
-<%--                                                    &lt;%&ndash;                                    <i class="ace-icon fa fa-trash-o bigger-120"></i>&ndash;%&gt;--%>
-<%--                                                <i class="bi bi-pencil-square bigger-120"></i>--%>
-<%--                                            </button>--%>
-<%--                                        </div>--%>
-<%--                                    </td>--%>
-<%--                                </tr>--%>
-<%--                                </tbody>--%>
-<%--                            </table>--%>
-<%--                    </div>--%>
-<%--                        </c:forEach>--%>
-<%--                    </c:if>--%>
-<%--                </div>--%>
-<%--            </c:forEach>--%>
 
             <c:forEach var="item" items="${transactionType}">
                 <div class="col-xs-12">
@@ -362,7 +263,7 @@
                     let row = '';
 
                     $.each(res.data, function (index, item) {
-                        row+='<input type = text' + ' id = "transactionNote" class = "width-100" value = "' + item + '" />';
+                        row += '<input type = text' + ' id = "transactionNote" class = "width-100" value = "' + item + '" />';
                     })
 
                     $('#formSerial .input-icon').html(row);
@@ -370,7 +271,7 @@
                     $('#transactionTypeModal').modal();
                 },
                 error: function (res) {
-                    window.alert("Fail");
+                    window.alert("Load transaction fail!");
                 }
             });
         }
@@ -390,7 +291,6 @@
             data['note'] = $('#transactionNote').val();
 
             if (id !== "") {
-                // data['id'] = $('#id').val();
                 updateTransaction(data, customerId);
                 alert("Cập nhật giao dịch thành công!")
             } else {
@@ -404,7 +304,6 @@
                 type: "POST",
                 url: "/api/customer/transaction",
                 data: JSON.stringify(data),
-                // dataType: "json",
                 contentType: "application/json",
                 success: function (response) {
                     window.location.href = "/admin/customer-edit-" + customerId;

@@ -53,6 +53,16 @@
                         <!-- /.breadcrumb -->
                     </div>
                     <div class="page-content" style="font-family: Arial, Helvetica, sans-serif;">
+                        <div class="page-header">
+                            <h1>
+                                Quản lý tài khoản
+                                <small>
+                                    <i class="ace-icon fa fa-angle-double-right"></i>
+                                    overview &amp; stats
+                                </small>
+                            </h1>
+                        </div><!-- /.page-header -->
+
                         <div class="row">
                             <div class="col-xs-12">
                                 <c:if test="${messageResponse!=null}">
